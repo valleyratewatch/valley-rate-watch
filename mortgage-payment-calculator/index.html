@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mortgage Payment Calculator for Phoenix, AZ | Valley Rate Watch</title>
+<meta name="description" content="Estimate a monthly mortgage payment with taxes, insurance, and HOA, and see what a different interest rate would do to it.">
+<link rel="canonical" href="https://valleyratewatch.com/mortgage-payment-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valley Rate Watch">
+<meta property="og:title" content="Mortgage Payment Calculator for Phoenix, AZ | Valley Rate Watch">
+<meta property="og:description" content="Estimate a monthly mortgage payment with taxes, insurance, and HOA, and see what a different interest rate would do to it.">
+<meta property="og:url" content="https://valleyratewatch.com/mortgage-payment-calculator/">
+<meta property="og:image" content="https://valleyratewatch.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage payment calculator", "url": "https://valleyratewatch.com/mortgage-payment-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
+    <div class="hr"><nav aria-label="Main"><a href="/phoenix-mortgage-rates/">Rates</a><a href="/mortgage-payment-calculator/" aria-current="page">Payment</a><a href="/pay-off-mortgage-early/">Payoff</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a></nav></div>
+  </header>
+<p class="crumbs"><a href="/">Home</a> / Payment calculator</p>
+  <main>
+    <div class="page-head">
+      <h1>Mortgage payment calculator for Phoenix</h1>
+      <p class="lede">Estimate a monthly payment, then see what a different rate would do to it. Add taxes, insurance, and HOA dues to get closer to your real number.</p>
+    </div>
+    <div style="max-width:34rem">
+        <div class="calc" id="calculator">
+          <h2>Monthly payment calculator</h2>
+          <div class="out" aria-live="polite"><small>Estimated monthly payment</small><strong id="total">$0</strong></div>
+          <div class="fields">
+            <div><label for="price">Home price ($)</label><input id="price" type="number" inputmode="decimal" value="450000" min="0"></div>
+            <div><label for="down">Down payment (%)</label><input id="down" type="number" inputmode="decimal" value="10" min="0" max="100"></div>
+            <div><label for="rate">Interest rate (%)</label><input id="rate" type="number" inputmode="decimal" value="6.5" step="0.125" min="0"></div>
+            <div><label for="term">Loan term</label><select id="term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+            <div><label for="tax">Property tax ($/month)</label><input id="tax" type="number" inputmode="decimal" value="0" min="0"></div>
+            <div><label for="ins">Insurance + HOA ($/month)</label><input id="ins" type="number" inputmode="decimal" value="0" min="0"></div>
+          </div>
+          <div class="split">
+            <div><span>Principal and interest</span><b id="pi">$0</b></div>
+            <div><span>Taxes, insurance, HOA</span><b id="extra">$0</b></div>
+            <div><span>Loan amount</span><b id="loan">$0</b></div>
+          </div>
+          <div class="whatif"><h3>If your rate were different</h3><div id="whatif"></div></div>
+          <p class="note">Starting numbers are examples only. Enter your own rate and costs. This estimate excludes mortgage insurance and is not a rate quote.</p>
+        </div>
+    </div>
+    <div class="prose">
+      <h2>How the estimate works</h2>
+      <p>The principal and interest payment comes from the standard loan formula, using your loan amount (home price minus down payment), your interest rate, and the number of years. Property tax and insurance, entered as monthly amounts, are added on top.</p>
+      <h2>What it leaves out</h2>
+      <ul>
+        <li>Mortgage insurance, which many loans require when the down payment is under 20%</li>
+        <li>Closing costs and any points you pay</li>
+        <li>Changes to your tax or insurance bill over time</li>
+      </ul>
+      <h2>Phoenix-area costs to look up</h2>
+      <p>Property tax, homeowners insurance, and HOA dues vary a lot from one Valley home to the next. For a specific home, check the listing or the county’s recent tax bill for the property, and ask an insurance agent for a quote. Then enter those amounts above.</p>
+      <p>Want to see this week’s average rate first? <a class="link" href="/phoenix-mortgage-rates/">Check the rate board</a>.</p>
+    </div>
+    <div class="nl"></div>
+  </main>
+  <footer>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/mortgage-payment-calculator/">Payment</a><a href="/pay-off-mortgage-early/">Payoff</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/newsletter/issues/">Sample issues</a></nav>
+    <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
+    <p>Contact: hello@valleyratewatch.com</p>
+    <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
+  </footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>
