@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Affordability Calculator for Phoenix | Valley Rate Watch</title>
+<meta name="description" content="Estimate how much house you can afford in Phoenix from your income, debts, down payment, and rate, with a plain-English look at what the estimate leaves out.">
+<link rel="canonical" href="https://valleyratewatch.com/how-much-house-can-i-afford-phoenix/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valley Rate Watch">
+<meta property="og:title" content="Home Affordability Calculator for Phoenix | Valley Rate Watch">
+<meta property="og:description" content="Estimate how much house you can afford in Phoenix from your income, debts, down payment, and rate, with a plain-English look at what the estimate leaves out.">
+<meta property="og:url" content="https://valleyratewatch.com/how-much-house-can-i-afford-phoenix/">
+<meta property="og:image" content="https://valleyratewatch.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home affordability calculator", "url": "https://valleyratewatch.com/how-much-house-can-i-afford-phoenix/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
+    <div class="hr"><nav aria-label="Main"><a href="/phoenix-mortgage-rates/">Rates</a><a href="/mortgage-payment-calculator/">Payment</a><a href="/pay-off-mortgage-early/">Payoff</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a></nav></div>
+  </header>
+<p class="crumbs"><a href="/">Home</a> / Home affordability</p>
+  <main>
+    <div class="page-head">
+      <h1>How much house can I afford in Phoenix?</h1>
+      <p class="lede">Start from your income and monthly debts and see a rough price range. It’s an illustration, not a pre-approval.</p>
+    </div>
+    <div style="max-width:34rem">
+      <div class="calc" id="afford">
+        <h2>Home affordability estimate</h2>
+        <div class="out" aria-live="polite"><small>Estimated price range ceiling</small><strong id="a-price">$0</strong></div>
+        <div class="fields">
+          <div><label for="a-income">Household income per year ($)</label><input id="a-income" type="number" inputmode="decimal" value="120000" min="0"></div>
+          <div><label for="a-debts">Monthly debts ($)</label><input id="a-debts" type="number" inputmode="decimal" value="500" min="0"></div>
+          <div><label for="a-down">Down payment ($)</label><input id="a-down" type="number" inputmode="decimal" value="50000" min="0"></div>
+          <div><label for="a-rate">Interest rate (%)</label><input id="a-rate" type="number" inputmode="decimal" value="6.5" step="0.125" min="0"></div>
+          <div><label for="a-term">Loan term</label><select id="a-term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+          <div><label for="a-tax">Taxes, insurance, HOA ($/month)</label><input id="a-tax" type="number" inputmode="decimal" value="600" min="0"></div>
+          <div style="grid-column:1/-1"><label for="a-dti">Share of income allowed for housing plus debts</label><select id="a-dti"><option value="36">36% (more cushion)</option><option value="43">43%</option><option value="45">45% (less cushion)</option></select></div>
+        </div>
+        <div class="split">
+          <div><span>Monthly housing budget</span><b id="a-house">$0</b></div>
+          <div><span>Principal and interest</span><b id="a-pi">$0</b></div>
+          <div><span>Loan amount</span><b id="a-loan">$0</b></div>
+        </div>
+        <div class="whatif"><h3>At other rates</h3><div id="a-whatif"></div></div>
+        <p class="note">Starting numbers are examples. Enter your own. Lenders also review credit, assets, income type, and the loan program, so their limits can be different.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <h2>How the estimate works</h2>
+      <p>Lenders often compare your total monthly debt payments, including the new housing payment, with your gross monthly income. This is called a debt-to-income ratio. The calculator takes the percentage you pick, subtracts your other debts and your taxes, insurance, and HOA dues, and treats what’s left as the principal and interest payment. It then works out the loan that payment supports and adds your down payment.</p>
+      <h2>What it doesn’t know</h2>
+      <ul>
+        <li>Your credit score, which affects both approval and rate</li>
+        <li>Mortgage insurance, which adds to the monthly cost on many loans with less than 20% down</li>
+        <li>Closing costs and cash you’ll need on top of the down payment (see <a class="link" href="/closing-costs-arizona-buyers/">closing costs for Arizona buyers</a>)</li>
+        <li>Your comfort level. A payment a lender would approve may not feel right for your budget.</li>
+      </ul>
+      <h2>Phoenix-area costs to plug in</h2>
+      <p>Property taxes, homeowners insurance, and HOA dues differ a lot between homes. See <a class="link" href="/arizona-property-tax-maricopa/">how Arizona property tax works in Maricopa County</a> to estimate the tax part, and get an insurance quote for the actual home.</p>
+      <p>Want the exact monthly payment for a specific price? Use the <a class="link" href="/mortgage-payment-calculator/">payment calculator</a>.</p>
+      <p class="note">Educational only. Not a rate quote, loan offer, or financial advice. Reviewed November 2026; programs and rules change.</p>
+    </div>
+    <div class="nl"></div>
+  </main>
+  <footer>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/mortgage-payment-calculator/">Payment</a><a href="/pay-off-mortgage-early/">Payoff</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/newsletter/issues/">Sample issues</a></nav>
+    <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
+    <p>Contact: hello@valleyratewatch.com</p>
+    <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
+  </footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

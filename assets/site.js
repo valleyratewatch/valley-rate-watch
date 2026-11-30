@@ -114,6 +114,36 @@
     });
   }
 
+  /* Home affordability */
+  if($("a-income")){
+    var af=["a-income","a-debts","a-down","a-rate","a-term","a-tax","a-dti"],ae={};
+    af.forEach(function(i){ae[i]=$(i)});
+    var afford=function(){
+      var inc=num(ae["a-income"])/12,dti=parseFloat(ae["a-dti"].value)/100,debts=num(ae["a-debts"]),down=num(ae["a-down"]),rate=num(ae["a-rate"]),n=(parseInt(ae["a-term"].value,10)||30)*12,tx=num(ae["a-tax"]);
+      function solve(rt){
+        var budget=Math.max(inc*dti-debts,0),pi=Math.max(budget-tx,0),r=rt/100/12;
+        var loan=r===0?pi*n:pi*(1-Math.pow(1+r,-n))/r;
+        return {budget:budget,pi:pi,loan:loan,price:loan+down};
+      }
+      var m=solve(rate);
+      $("a-price").textContent=money(m.price);$("a-house").textContent=money(m.budget);$("a-pi").textContent=money(m.pi);$("a-loan").textContent=money(m.loan);
+      var h="";
+      [-1,-0.5,0.5,1].forEach(function(d){
+        var r2=Math.max(rate+d,0),x=solve(r2),diff=x.price-m.price,cls=diff>0?"down":"up",sign=diff>0?"+":"−";
+        h+="<div><span>"+r2.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+"%</span><b>"+money(x.price)+" <span class='"+cls+"'>("+sign+money(Math.abs(diff))+")</span></b></div>";
+      });
+      $("a-whatif").innerHTML=h;
+    };
+    af.forEach(function(i){ae[i].addEventListener("input",afford);ae[i].addEventListener("change",afford)});
+    afford();
+  }
+
+  /* Closing cost range */
+  if($("c-loan")){
+    var cc=function(){var L=num($("c-loan"));$("c-range").textContent=money(L*0.02)+" to "+money(L*0.05)};
+    $("c-loan").addEventListener("input",cc);cc();
+  }
+
   /* Newsletter call to action, shown at the end of every article */
   function nlHtml(){
     return "<h3>Get the Phoenix rate brief, free</h3><p>One short email a week for Phoenix-area buyers and homeowners. No sales pitch, just clear numbers in plain English.</p><ul><li>This week’s mortgage rates and what moved</li><li>A real payment example, with the math shown</li><li>One loan term or program explained, no jargon</li></ul><a class='btn' href='https://valleyratewatch.beehiiv.com/subscribe' rel='noopener'>Send me the weekly brief</a><p class='fine'>Free. One email a week. No spam, and you can unsubscribe anytime.</p>";
