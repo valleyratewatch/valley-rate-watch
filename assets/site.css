@@ -248,3 +248,15 @@ nav{align-items:center}
 nav details.dd summary{line-height:inherit}
 nav details.dd summary{display:inline-block}
 .srctbl td,.srctbl th{white-space:normal;text-align:left;vertical-align:top;padding:.6rem .6rem}.srctbl td:first-child{min-width:12rem}.srctbl{min-width:34rem}
+
+/* rate strip: always dark, with a different color in each mode */
+.ratestrip{background:#0B2226;color:#F1F6F5;border-bottom:3px solid var(--sun)}
+.ratestrip b{color:#F5C24D}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ratestrip{background:#17474F;border-bottom-color:#7DE3EA}
+  :root:not([data-theme="light"]) .ratestrip b{color:#8FEAF0}
+  :root:not([data-theme="light"]) header{background:var(--panel);border-bottom:1px solid var(--line);margin:0 -1.25rem;padding-left:1.25rem;padding-right:1.25rem}
+}
+:root[data-theme="dark"] .ratestrip{background:#17474F;border-bottom-color:#7DE3EA}
+:root[data-theme="dark"] .ratestrip b{color:#8FEAF0}
+:root[data-theme="dark"] header{background:var(--panel);border-bottom:1px solid var(--line);margin:0 -1.25rem;padding-left:1.25rem;padding-right:1.25rem}
