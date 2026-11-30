@@ -155,12 +155,12 @@ footer nav{margin:.8rem 0}
 @media(max-width:23rem){.fields{grid-template-columns:1fr}}
 
 /* rate strip (top of every page) */
-.ratestrip{background:var(--ink);color:var(--bg);font-size:.88rem}
+.ratestrip{background:#0B2226;color:#E8F1EF;font-size:.88rem;border-bottom:1px solid #1D4E5F}
 .ratestrip .in{max-width:66rem;margin:0 auto;padding:.5rem 1.25rem;display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;align-items:center}
 .ratestrip b{font:700 1rem var(--head)}
 .ratestrip .rs{white-space:nowrap}
 .ratestrip .up{color:#FDBA74}.ratestrip .down{color:#86EFAC}
-.ratestrip a{color:var(--bg);margin-left:auto;font-weight:600;text-underline-offset:2px}
+.ratestrip a{color:#E8F1EF;margin-left:auto;font-weight:600;text-underline-offset:2px}
 .ratestrip small{opacity:.8}
 /* subscribe button in nav */
 nav a.navcta{background:var(--accent);color:var(--accent-ink);padding:.3rem .85rem;border-radius:2rem;font-weight:700}
