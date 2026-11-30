@@ -141,3 +141,6 @@ nav a[aria-current="page"]{color:var(--ink);box-shadow:0 2px 0 var(--sun)}
 .card span{color:var(--muted);font-size:.95rem}
 footer nav{margin:.8rem 0}
 .po>*,.hero>*,.two>*{min-width:0}
+.whatif #whatif,.whatif #a-whatif{display:block}
+.whatif div,.split div{flex-wrap:wrap;gap:.1rem .8rem}
+.prose{overflow-wrap:anywhere}
