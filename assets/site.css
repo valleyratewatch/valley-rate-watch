@@ -260,3 +260,15 @@ nav details.dd summary{display:inline-block}
 :root[data-theme="dark"] .ratestrip{background:#17474F;border-bottom-color:#7DE3EA}
 :root[data-theme="dark"] .ratestrip b{color:#8FEAF0}
 :root[data-theme="dark"] header{background:var(--panel);border-bottom:1px solid var(--line);margin:0 -1.25rem;padding-left:1.25rem;padding-right:1.25rem}
+
+/* signup box variants and new page blocks */
+.nl.nl-mid{margin:1.2rem 0}
+.nl.nl-mid h3{font-size:1.15rem}
+.nl .btn{margin-top:.4rem}
+.limit{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1.3rem 1.4rem;margin:1.2rem 0;display:grid;gap:.3rem}
+.limit small{color:var(--muted);font-weight:600}
+.limit .num{font:700 clamp(2.6rem,9vw,4rem)/1 var(--head);color:var(--ink)}
+.limit .meta{color:var(--muted);font-size:.92rem}
+.pmbox{background:var(--sun);color:var(--sun-ink);border-radius:.9rem;padding:1.2rem 1.4rem;margin:1.2rem 0}
+.pmbox small{display:block;font-weight:600}
+.pmbox strong{display:block;font:700 clamp(2.4rem,8vw,3.6rem)/1.05 var(--head)}
