@@ -239,11 +239,53 @@
     $("c-loan").addEventListener("input",cc);cc();
   }
 
-  /* Newsletter call to action, shown at the end of every article */
-  function nlHtml(){
-    return "<h3>Get the Phoenix rate brief, free</h3><p>One short email a week for Phoenix-area buyers and homeowners. No sales pitch, just clear numbers in plain English.</p><ul><li>This week’s mortgage rates and what moved</li><li>A real payment example, with the math shown</li><li>One loan term or program explained, no jargon</li></ul><a class='btn' href='https://valleyratewatch.beehiiv.com/subscribe' rel='noopener'>Send me the weekly brief</a><p class='fine'>Free. One email a week. No spam, and you can unsubscribe anytime.</p>";
+  /* Signup boxes: text depends on the page type; links carry a tracking tag */
+  var HOOKS={
+    general:["Get the Phoenix rate brief, free","One short email every Thursday for Phoenix-area buyers and homeowners: this week’s rates, a real payment example, and one thing explained. 3 minutes.","Send me the weekly brief"],
+    calculator:["Re-run this payment every Thursday","One email: this week’s Phoenix rate, what it does to a $450,000 payment, and one thing explained. 3 minutes. Free.","Send me Thursday’s rate brief"],
+    rates:["Rates move on Thursdays. So does this email.","The new rate, the change, and what it does to a payment, in one short email.","Get the weekly brief"],
+    "program-guide":["Know which program fits before you talk to a lender","A weekly email that explains one loan program or term in plain English, plus this week’s rates. No sales pitch.","Get the weekly brief"],
+    "local-costs":["Don’t get surprised at closing","Each Thursday: this week’s rates, a payment example with taxes and insurance, and one Arizona cost explained.","Send me the weekly brief"],
+    "market-report":["Get next month’s numbers in your inbox","The Phoenix market figures, charted and explained, plus this week’s rates every Thursday.","Get the weekly brief"],
+    limits:["We’ll tell you when the limits change","Loan limits reset every January. The Thursday email covers the change, plus this week’s rates and what they do to a payment.","Get the weekly brief"]
+  };
+  var PAGEHOOK={"/mortgage-payment-calculator/":"calculator","/how-much-house-can-i-afford-phoenix/":"calculator","/pay-off-mortgage-early/":"calculator","/phoenix-mortgage-rates/":"rates","/fha-vs-conventional-vs-va-loans/":"program-guide","/arizona-property-tax-maricopa/":"local-costs","/closing-costs-arizona-buyers/":"local-costs","/phoenix-housing-market/":"market-report"};
+  var slug=location.pathname.replace(/^\/|\/$/g,"").replace(/\.html$/,"")||"home";
+  function signup(type){return "https://valleyratewatch.beehiiv.com/subscribe?utm_source=website&utm_medium="+encodeURIComponent(type)+"&utm_campaign="+encodeURIComponent(slug)}
+  function nlHtml(type){
+    var h=HOOKS[type]||HOOKS.general;
+    return "<h3>"+h[0]+"</h3><p>"+h[1]+"</p><a class='btn' href='"+signup(type)+"' rel='noopener'>"+h[2]+"</a><p class='fine'>Free. One email a week. No spam, and you can unsubscribe anytime. Educational only.</p>";
   }
-  Array.prototype.forEach.call(document.querySelectorAll(".nl"),function(n){n.innerHTML=nlHtml()});
+  Array.prototype.forEach.call(document.querySelectorAll(".nl"),function(n){
+    var t=n.getAttribute("data-hook")||PAGEHOOK[location.pathname]||"general";
+    n.setAttribute("data-hook",t);n.innerHTML=nlHtml(t);
+  });
+  /* Calculator pages also get a box right under the calculator */
+  var firstCalc=document.querySelector(".calc");
+  if(firstCalc&&(PAGEHOOK[location.pathname]==="calculator"||document.querySelector(".nl[data-hook='calculator']"))&&location.pathname!=="/"){
+    var mid=document.createElement("div");mid.className="nl nl-mid";mid.setAttribute("data-hook","calculator");mid.innerHTML=nlHtml("calculator");
+    firstCalc.parentNode.insertBefore(mid,firstCalc.nextSibling);
+  }
+  /* Any other signup link (home page, newsletter page) gets a tag too */
+  Array.prototype.forEach.call(document.querySelectorAll("a[href='https://valleyratewatch.beehiiv.com/subscribe']"),function(a){
+    a.href=signup(location.pathname==="/"?"home":(location.pathname==="/newsletter/"?"newsletter-page":"site"));
+  });
+
+  /* Loan limit pages and the $450,000 payment page (rates from /assets/rates.js) */
+  if($("lim-pi")&&typeof RATES!=="undefined"){
+    var lim=parseInt($("lim-pi").getAttribute("data-limit"),10),rk=$("lim-pi").getAttribute("data-rate"),rr=RATES[rk].series[RATES[rk].series.length-1][1];
+    $("lim-pi").textContent=money(pmt(lim,rr,360));$("lim-rate").textContent=rr.toFixed(2)+"%";$("lim-asof").textContent=RATES[rk].asof;
+    if($("lim-price"))$("lim-price").textContent=money(lim/0.965);
+  }
+  if($("pm-body")&&typeof RATES!=="undefined"){
+    var P=450000,rn=RATES.y30.series[RATES.y30.series.length-1][1],ra=RATES.y30.yearAgo,rows="";
+    [3,5,10,20].forEach(function(d){
+      var L=P*(1-d/100),A=pmt(L,rn,360),B=pmt(L,ra,360),D=A-B;
+      rows+="<tr><td>"+d+"%</td><td>"+money(P*d/100)+"</td><td>"+money(L)+"</td><td><b>"+money(A)+"</b></td><td>"+money(B)+"</td><td class='"+(D>0?"up":"down")+"'>"+(D>0?"+":"−")+money(Math.abs(D))+"</td></tr>";
+      if(d===10)$("pm-big").textContent=money(A);
+    });
+    $("pm-body").innerHTML=rows;$("pm-now").textContent=rn.toFixed(2)+"%";$("pm-ago").textContent=ra.toFixed(2)+"%";$("pm-asof").textContent=RATES.y30.asof;
+  }
 
   /* Theme toggle */
   var tb=$("theme");
