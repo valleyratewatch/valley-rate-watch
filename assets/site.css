@@ -153,3 +153,47 @@ footer nav{margin:.8rem 0}
   h1{font-size:clamp(1.9rem,8vw,2.4rem)}
 }
 @media(max-width:23rem){.fields{grid-template-columns:1fr}}
+
+/* rate strip (top of every page) */
+.ratestrip{background:var(--ink);color:var(--bg);font-size:.88rem}
+.ratestrip .in{max-width:66rem;margin:0 auto;padding:.5rem 1.25rem;display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;align-items:center}
+.ratestrip b{font:700 1rem var(--head)}
+.ratestrip .rs{white-space:nowrap}
+.ratestrip .up{color:#FDBA74}.ratestrip .down{color:#86EFAC}
+.ratestrip a{color:var(--bg);margin-left:auto;font-weight:600;text-underline-offset:2px}
+.ratestrip small{opacity:.8}
+/* subscribe button in nav */
+nav a.navcta{background:var(--accent);color:var(--accent-ink);padding:.3rem .85rem;border-radius:2rem;font-weight:700}
+nav a.navcta:hover{color:var(--accent-ink);filter:brightness(1.08)}
+nav a.navcta[aria-current="page"]{box-shadow:none}
+/* shorter banner + This week list */
+.banner{height:clamp(7rem,16vw,11rem)}
+.thisweek{padding:2.2rem 0 1rem}
+.thisweek h2{font-size:1.4rem}
+.tw{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--line)}
+.tw li{border-bottom:1px solid var(--line)}
+.tw a{display:block;text-decoration:none;padding:.85rem 0}
+.tw a:hover b{color:var(--accent)}
+.tw small{display:block;color:var(--accent);font:700 .75rem var(--head);letter-spacing:.06em;text-transform:uppercase}
+.tw b{display:block;font:700 1.15rem/1.25 var(--head)}
+.tw span{color:var(--muted);font-size:.93rem}
+/* numbers table */
+.tablewrap{overflow-x:auto;margin:1rem 0}
+.numtbl{min-width:0}
+.numtbl th,.numtbl td{text-align:right}
+.numtbl th:first-child,.numtbl td:first-child{text-align:left}
+.numtbl td.up{color:#C2410C}.numtbl td.down{color:var(--good)}
+.seg{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}
+.seg button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:2rem;padding:.35rem .95rem;font:600 .9rem var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.srcline{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+.tw{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+.tw li:last-child{border-bottom:0}
+.tw a{padding:.9rem 1.1rem}
+.numtbl{font-size:.92rem}
+.numtbl th,.numtbl td{padding:.5rem .45rem;white-space:nowrap}
+@media(max-width:34rem){
+  .ratestrip small:not([class]){display:none}
+  .ratestrip a{margin-left:0}
+  .numtbl{font-size:.82rem}
+}

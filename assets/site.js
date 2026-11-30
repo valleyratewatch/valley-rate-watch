@@ -88,6 +88,41 @@
     payoff();
   }
 
+
+  /* Rate strip on every page (numbers live in /assets/rates.js) */
+  if($("ratestrip")&&typeof RATES!=="undefined"){
+    var sh="";
+    ["y30","y15"].forEach(function(k){
+      var d=RATES[k],n=d.series.length,cur=d.series[n-1][1],diff=cur-d.series[n-2][1],flat=Math.abs(diff)<0.005;
+      var cls=flat?"":(diff>0?"up":"down"),ar=flat?"unch.":(diff>0?"▲ ":"▼ ")+Math.abs(diff).toFixed(2);
+      sh+="<span class='rs'>"+d.label.replace("-year","-yr")+" <b>"+cur.toFixed(2)+"%</b> <small class='"+cls+"'>"+ar+"</small></span>";
+    });
+    $("ratestrip").innerHTML="<div class='in'>"+sh+"<small>Freddie Mac weekly average</small><a href='/phoenix-mortgage-rates/'>Details</a></div>";
+  }
+
+  /* Phoenix numbers: payment now vs a year ago */
+  if($("pn-body")&&typeof RATES!=="undefined"){
+    var d30=RATES.y30,now=d30.series[d30.series.length-1][1],ago=d30.yearAgo,dp=10;
+    var draw=function(){
+      var rows="";
+      [350000,400000,450000,500000,550000,600000,650000].forEach(function(p){
+        var L=p*(1-dp/100),a=pmt(L,now,360),b=pmt(L,ago,360),df=a-b;
+        rows+="<tr><td>"+money(p)+"</td><td>"+money(a)+"</td><td>"+money(b)+"</td><td class='"+(df>0?"up":"down")+"'>"+(df>0?"+":"−")+money(Math.abs(df))+"</td></tr>";
+      });
+      $("pn-body").innerHTML=rows;
+      $("pn-now").textContent=now.toFixed(2)+"%";$("pn-ago").textContent=ago.toFixed(2)+"%";$("pn-asof").textContent=d30.asof;
+      $("pn-dp").textContent=dp+"%";
+    };
+    draw();
+    var seg=$("pn-seg");
+    if(seg)seg.addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;
+      dp=parseInt(b.getAttribute("data-dp"),10);
+      Array.prototype.forEach.call(seg.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      draw();
+    });
+  }
+
   /* Freddie Mac rate board (numbers live in /assets/rates.js) */
   if($("board")&&typeof RATES!=="undefined"){
     var spark=function(s){
