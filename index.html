@@ -5,151 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Valley Rate Watch | Phoenix mortgage rates, explained</title>
 <meta name="description" content="Plain-English guides, payment and payoff calculators, and a weekly newsletter on mortgage rates for Phoenix-area buyers.">
+<link rel="canonical" href="https://valleyratewatch.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valley Rate Watch">
+<meta property="og:title" content="Valley Rate Watch | Phoenix mortgage rates, explained">
+<meta property="og:description" content="Plain-English guides, payment and payoff calculators, and a weekly newsletter on mortgage rates for Phoenix-area buyers.">
+<meta property="og:url" content="https://valleyratewatch.com/">
+<meta property="og:image" content="https://valleyratewatch.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#EDF2F1;--panel:#FFFFFF;--ink:#10231F;--muted:#4F645F;--line:#CFDBD8;--accent:#0E7C86;--accent-ink:#FFFFFF;--sun:#F2B632;--sun-ink:#10231F;--good:#17794F;
-  --head:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;--body:"Public Sans","Segoe UI",system-ui,sans-serif;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0C1917;--panel:#142623;--ink:#E8F1EF;--muted:#9DB5B0;--line:#264039;--accent:#3CC0CB;--accent-ink:#0C1917;--sun:#F5C24D;--good:#4CC38A;color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#0C1917;--panel:#142623;--ink:#E8F1EF;--muted:#9DB5B0;--line:#264039;--accent:#3CC0CB;--accent-ink:#0C1917;--sun:#F5C24D;--good:#4CC38A;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
-[hidden]{display:none!important}
-.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
-h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
-h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:700;letter-spacing:-.02em}
-h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700;letter-spacing:-.01em}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;flex-wrap:wrap}
-.logo{font:700 1.2rem var(--head);text-decoration:none;display:flex;align-items:center;gap:.5rem}
-.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--line)}
-.hr{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
-nav{display:flex;gap:1.1rem;font-weight:600;font-size:.95rem;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink)}
-.tg{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:2rem;padding:.3rem .8rem;font:600 .85rem var(--body);cursor:pointer}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:700 1rem var(--head);padding:.8rem 1.35rem;border-radius:.5rem;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.07)}
-.banner{border-radius:1rem;overflow:hidden;height:clamp(11rem,26vw,17rem);border:1px solid var(--line)}
-.banner svg{display:block;width:100%;height:100%}
-.hero{display:grid;gap:2.5rem;padding:2rem 0 4rem;align-items:start}
-@media(min-width:58rem){.hero{grid-template-columns:1.05fr 1fr}}
-.lede{color:var(--muted);font-size:1.2rem;margin:1.25rem 0 0;max-width:34ch}
-.src{margin-top:1.5rem;font-size:.95rem;color:var(--muted);max-width:44ch}
-.src a,.link{color:var(--accent);font-weight:600}
-.cta-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.calc{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1.4rem}
-.calc h2,.calc h3{font-size:1.15rem;margin-bottom:1rem}
-.out{background:var(--sun);color:var(--sun-ink);border-radius:.6rem;padding:1rem 1.1rem;margin-bottom:1.1rem}
-.out small{display:block;font-weight:600;font-size:.85rem}
-.out strong{display:block;font:700 clamp(2.2rem,6vw,3rem)/1.1 var(--head)}
-.fields{display:grid;gap:.8rem;grid-template-columns:1fr 1fr}
-label{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:.25rem}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.45rem;padding:.6rem .7rem}
-.split{margin-top:1rem;border-top:1px dashed var(--line);padding-top:.8rem;font-size:.95rem;color:var(--muted)}
-.split div{display:flex;justify-content:space-between;padding:.15rem 0}
-.split b{color:var(--ink)}
-.whatif{margin-top:1rem;border-top:1px dashed var(--line);padding-top:.8rem}
-.whatif h3{font-size:1rem;margin-bottom:.4rem}
-.whatif div{display:flex;justify-content:space-between;font-size:.95rem;padding:.15rem 0;color:var(--muted)}
-.whatif b{color:var(--ink)}
-.up{color:#C2410C}.down{color:var(--good)}
-.note{font-size:.82rem;color:var(--muted);margin-top:.8rem}
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-.intro{color:var(--muted);margin-top:.75rem;max-width:56ch}
-.topics{margin-top:1.75rem}
-details{border-bottom:1px solid var(--line);padding:1.1rem 0}
-summary{font:700 1.15rem var(--head);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1}
-details[open] summary::after{content:"\2212"}
-summary::-webkit-details-marker{display:none}
-details p{color:var(--muted);margin-top:.7rem;max-width:62ch}
-.two{display:grid;gap:2rem}
-@media(min-width:56rem){.two{grid-template-columns:1fr 1fr;align-items:center}}
-.list{margin:1rem 0 0;padding-left:1.2rem;color:var(--muted)}
-.list li{margin:.35rem 0}
-.sign{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1.4rem}
-.sign p{color:var(--muted);margin:.5rem 0 1rem;font-size:.95rem}
-.page-head{padding:2rem 0 1rem}
-.po{display:grid;gap:1.5rem;padding:1.5rem 0 3rem}
-@media(min-width:58rem){.po{grid-template-columns:22rem 1fr;align-items:start}}
-.stats{display:grid;gap:.7rem;grid-template-columns:1fr 1fr;margin-bottom:1rem}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.7rem .8rem}
-.stat small{display:block;color:var(--muted);font-size:.8rem;font-weight:600}
-.stat b{font:700 1.25rem var(--head)}
-.stat.hi{background:var(--sun);color:var(--sun-ink);border-color:transparent}
-.stat.hi small{color:var(--sun-ink)}
-.chart{width:100%;height:auto;display:block}
-.chart text{fill:var(--muted);font:12px var(--body)}
-.legend{display:flex;gap:1.2rem;font-size:.85rem;color:var(--muted);margin:.4rem 0 0;flex-wrap:wrap}
-.legend i{display:inline-block;width:.9rem;height:.25rem;border-radius:2px;margin-right:.4rem;vertical-align:middle}
-.tbl-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.5rem 0 .6rem;flex-wrap:wrap}
-.tbl-top select{width:auto}
-.tw{max-height:26rem;overflow:auto;border:1px solid var(--line);border-radius:.6rem;background:var(--panel)}
-table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:30rem}
-th,td{padding:.5rem .8rem;text-align:right;border-bottom:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-thead th{position:sticky;top:0;background:var(--panel);font:700 .85rem var(--head);color:var(--muted)}
-.board{margin-top:1rem;display:grid;gap:1rem;grid-template-columns:1fr}
-@media(min-width:44rem){.board{grid-template-columns:1fr 1fr}}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.1rem;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center}
-.tl{font:700 .95rem var(--head);color:var(--muted);grid-column:1/-1}
-.tv{font:700 clamp(2.2rem,5vw,2.8rem)/1 var(--head);grid-column:1}
-.tc{font-weight:600;font-size:.9rem;grid-column:1}
-.spark{width:7.5rem;height:2.6rem;grid-column:2;grid-row:2/4}
-.ty{color:var(--muted);font-size:.85rem;grid-column:1/-1}
-.use{grid-column:1/-1;justify-self:start;margin-top:.3rem;background:none;border:0;color:var(--accent);font:700 .9rem var(--body);cursor:pointer;padding:0;text-decoration:underline}
-.board-src{margin-top:.7rem;font-size:.85rem;color:var(--muted)}
-.board-src a{color:var(--accent);font-weight:600}
-.draftbar{display:inline-block;background:var(--sun);color:var(--sun-ink);padding:.3rem .8rem;border-radius:.4rem;font:700 .85rem var(--head)}
-.issue{max-width:42rem;padding:2rem 0 3rem}
-.issue h1{font-size:clamp(1.8rem,4.4vw,2.7rem);margin-top:.9rem}
-.issue h2{font-size:1.3rem;margin:2rem 0 .4rem}
-.issue p{margin:.7rem 0}
-.issue ul{padding-left:1.2rem;color:var(--muted)}
-.meta{color:var(--muted);font-size:.9rem;margin:.6rem 0 1.2rem}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;margin:1rem 0}
-.editor{border:2px dashed var(--line);border-radius:.6rem;padding:.8rem 1rem;color:var(--muted);font-size:.92rem;margin:1.5rem 0}
-table.mini{min-width:0}
-.ilist{margin-top:1.5rem}
-.ilist a{display:block;text-decoration:none;padding:1.1rem 0;border-bottom:1px solid var(--line)}
-.ilist a:hover b{color:var(--accent)}
-.ilist b{font:700 1.2rem var(--head);display:block}
-.ilist span{color:var(--muted);font-size:.95rem}
-.ilist small{color:var(--muted);font-weight:600}
-.nl{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:.7rem;padding:1.2rem 1.3rem;margin:2rem 0}
-.nl h3{font-size:1.3rem}
-.nl p{color:var(--muted);margin:.5rem 0}
-.nl ul{margin:.6rem 0 1.1rem;padding-left:1.2rem;color:var(--ink)}
-.nl li{margin:.2rem 0}
-.nl .fine{font-size:.85rem;margin:.8rem 0 0}
-footer .tg{background:none;border:0;border-radius:0;padding:0;text-decoration:underline;color:var(--muted);font-size:.85rem}
-footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.88rem}
-footer p+p{margin-top:.6rem}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Valley Rate Watch", "url": "https://valleyratewatch.com/", "description": "Free, plain-English mortgage education for Phoenix-area homebuyers and homeowners."}</script>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
-    <div class="hr">
-      <nav aria-label="Main"><a href="#calculator">Payment</a><a href="#payoff">Payoff</a><a href="#guides">Guides</a><a href="#issues">Issues</a><a href="#newsletter">Newsletter</a></nav>
-      
-    </div>
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
+    <div class="hr"><nav aria-label="Main"><a href="/phoenix-mortgage-rates/">Rates</a><a href="/mortgage-payment-calculator/">Payment</a><a href="/pay-off-mortgage-early/">Payoff</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a></nav></div>
   </header>
 
-  <div id="view-home">
-    <main id="top">
+  <main id="top">
       <div class="banner">
         <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the Phoenix valley skyline at sunset, with desert mountains and a saguaro cactus">
           <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4E5F"/><stop offset=".55" stop-color="#E2825A"/><stop offset="1" stop-color="#F2B632"/></linearGradient></defs>
@@ -162,20 +40,18 @@ footer p+p{margin-top:.6rem}
           <g fill="#0B2226"><rect x="1076" y="188" width="15" height="86" rx="7"/><path d="M1076 226 h-20 a8 8 0 0 1 -8 -8 v-22 a7 7 0 0 1 14 0 v14 h14z"/><path d="M1091 214 h20 a8 8 0 0 0 8 -8 v-26 a7 7 0 0 0 -14 0 v18 h-14z"/></g>
         </svg>
       </div>
-
-      <div class="board-wrap">
+    <div class="board-wrap">
         <div class="board" id="board" aria-label="Freddie Mac weekly mortgage rate averages"></div>
         <p class="board-src">Weekly national averages from the <a href="https://www.freddiemac.com/pmms" rel="noopener">Freddie Mac Primary Mortgage Market Survey</a>, updated Thursdays. These are not quotes for your loan.</p>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1>Phoenix mortgage rates, explained in plain English.</h1>
+        <p class="lede">Free calculators and plain-English guides for Phoenix-area homebuyers and homeowners. See what a rate change does to a real monthly payment, how loans work, and what to know before you buy in the Valley. Nothing to buy.</p>
+        <div class="cta-row"><a class="btn" href="/mortgage-payment-calculator/">Estimate a payment</a><a class="btn ghost" href="/pay-off-mortgage-early/">Pay it off early?</a><a class="btn ghost" href="/newsletter/">Get the weekly brief</a></div>
+        <p class="src">For today’s national averages, see the weekly survey from <a href="https://www.freddiemac.com/pmms" rel="noopener">Freddie Mac</a>. Your own rate depends on your lender, credit, and loan.</p>
       </div>
-
-      <div class="hero">
-        <div>
-          <h1>Phoenix mortgage rates, explained in plain English.</h1>
-          <p class="lede">Free calculators and plain-English guides for Phoenix-area homebuyers and homeowners. See what a rate change does to a real monthly payment, how loans work, and what to know before you buy in the Valley. Nothing to buy.</p>
-          <div class="cta-row"><a class="btn" href="#calculator">Estimate a payment</a><a class="btn ghost" href="#payoff">Pay it off early?</a><a class="btn ghost" href="#newsletter">Get the weekly brief</a></div>
-          <p class="src">For today’s national averages, see the weekly survey from <a href="https://www.freddiemac.com/pmms" rel="noopener">Freddie Mac</a>. Your own rate depends on your lender, credit, and loan.</p>
-        </div>
-
         <div class="calc" id="calculator">
           <h2>Monthly payment calculator</h2>
           <div class="out" aria-live="polite"><small>Estimated monthly payment</small><strong id="total">$0</strong></div>
@@ -195,337 +71,56 @@ footer p+p{margin-top:.6rem}
           <div class="whatif"><h3>If your rate were different</h3><div id="whatif"></div></div>
           <p class="note">Starting numbers are examples only. Enter your own rate and costs. This estimate excludes mortgage insurance and is not a rate quote.</p>
         </div>
+    </div>
+
+    <section>
+      <h2>Start here</h2>
+      <div class="cards">
+        <a class="card" href="/phoenix-mortgage-rates/"><b>This week’s rates</b><span>Freddie Mac’s weekly 30-year and 15-year averages, and how to read them.</span></a>
+        <a class="card" href="/pay-off-mortgage-early/"><b>Extra payment calculator</b><span>See how extra money each month changes your payoff date and total interest.</span></a>
+        <a class="card" href="/guides/"><b>Loans explained</b><span>Bank statement loans, DSCR loans, buydowns, FHA vs VA vs conventional, and more.</span></a>
       </div>
+    </section>
 
-      <section id="guides">
-        <h2>Loans explained</h2>
-        <p class="intro">Short answers to the questions buyers in the Valley ask most. More full guides are on the way.</p>
-        <div class="topics">
-          <details><summary>What is a bank statement loan?</summary><p>A loan for people whose income is hard to show on a tax return, often self-employed borrowers. Instead of tax returns and W-2s, the lender looks at 12 to 24 months of bank deposits to estimate income. Rates are usually higher than conventional loans, and requirements vary a lot by lender.</p></details>
-          <details><summary>What is a DSCR loan?</summary><p>A loan for rental properties that’s approved mainly on the property’s rent compared with its payment (the debt service coverage ratio), not on the borrower’s personal income. Investors use it when their tax returns don’t show much income. Down payments and rates are typically higher than owner-occupied loans.</p></details>
-          <details><summary>How does a rate buydown work?</summary><p>A buydown lowers your interest rate for a period or for the whole loan by paying money upfront. A temporary buydown might lower the rate for the first one or two years, often paid by a seller or builder. The payment goes back up afterward, so check that you can afford the full rate.</p></details>
-          <details><summary>What’s the difference between pre-qualification and pre-approval?</summary><p>Pre-qualification is a quick estimate based on information you provide. Pre-approval means a lender has reviewed your documents and credit, and it carries more weight when you make an offer. Neither is a final loan commitment.</p></details>
-          <details><summary>Are there down payment programs in Arizona?</summary><p>Yes, there are state and local programs that help eligible buyers with down payment or closing costs. Income limits, credit rules, and funding change often, so check the current details directly with the program and a lender.</p></details>
-          <details><summary>FHA, VA, or conventional?</summary><p>Conventional loans suit buyers with solid credit and savings. FHA loans allow lower credit scores and down payments. VA loans are for eligible veterans and service members and can allow no down payment. The best fit depends on your credit, savings, and the home.</p></details>
+    <section>
+      <h2>From the newsletter</h2>
+      <p class="intro">Sample issues of the weekly brief. These are drafts of what subscribers will receive.</p>
+      <div class="ilist">
+      <a href="/newsletter/issue-1/"><small>Draft · Rates</small><b>Rates dipped to 7.21%. What that means for a Phoenix payment.</b><span>A $405,000 loan at 7.21% versus 6.23%, and what the 2027 loan limit change means.</span></a>
+      <a href="/newsletter/issue-2/"><small>Draft · Paying it off</small><b>Could $200 a month take six years off your loan?</b><span>Worked numbers for extra payments, plus what to check first.</span></a>
+      <a href="/newsletter/issue-3/"><small>Draft · Loan programs</small><b>Temporary buydowns: a payment break with a catch.</b><span>How a 2-1 buydown changes your first two years of payments.</span></a>
+      </div>
+      <p style="margin-top:1.25rem"><a class="link" href="/newsletter/issues/">See all issues</a></p>
+    </section>
+
+    <section id="newsletter">
+      <div class="two">
+        <div>
+          <h2>Phoenix mortgage rates, in your inbox once a week</h2>
+          <p class="intro">A short, plain-English email for Phoenix-area buyers and homeowners. No sales pitch, no clutter, and a five-minute read at most.</p>
+          <ul class="list"><li>This week’s mortgage rates and what moved</li><li>A real payment example, with the math shown</li><li>One loan term or program explained, no jargon</li><li>One Phoenix-area housing number, with its source</li></ul>
         </div>
-      </section>
-
-      <section>
-        <div class="two">
-          <div>
-            <h2>Could extra payments save you thousands?</h2>
-            <p class="intro">Adding even a small amount to your payment each month can cut years off a loan and a lot of interest. See your own numbers and a full amortization schedule.</p>
-          </div>
-          <div><a class="btn" href="#payoff">Open the payoff calculator</a></div>
-        </div>
-      </section>
-
-      <section>
-        <h2>From the newsletter</h2>
-        <p class="intro">Sample issues of the weekly brief. These are drafts of what subscribers will receive.</p>
-        <div class="ilist">
-          <a href="#issue-1"><small>Draft · Rates</small><b>Rates dipped to 7.21%. What that means for a Phoenix payment.</b><span>A $405,000 loan at 7.21% versus 6.23%, and what the 2027 loan limit change means.</span></a>
-          <a href="#issue-2"><small>Draft · Paying it off</small><b>Could $200 a month take six years off your loan?</b><span>Worked numbers for extra payments, plus what to check first.</span></a>
-          <a href="#issue-3"><small>Draft · Loan programs</small><b>Temporary buydowns: a payment break with a catch.</b><span>How a 2-1 buydown changes your first two years of payments.</span></a>
-        </div>
-        <p style="margin-top:1.25rem"><a class="link" href="#issues">See all issues</a></p>
-      </section>
-
-      <section id="newsletter">
-        <div class="two">
-          <div>
-            <h2>Phoenix mortgage rates, in your inbox once a week</h2>
-            <p class="intro">A short, plain-English email for Phoenix-area buyers and homeowners. No sales pitch, no clutter, and a five-minute read at most.</p>
-            <ul class="list"><li>This week’s mortgage rates and what moved</li><li>A real payment example, with the math shown</li><li>One loan term or program explained, no jargon</li><li>One Phoenix-area housing number, with its source</li></ul>
-          </div>
-          <div class="sign">
+        <div class="sign">
             <h3>Get the Phoenix rate brief, free</h3>
             <p>Free. One email a week. No spam, and you can unsubscribe anytime.</p>
             <a class="btn" href="https://valleyratewatch.beehiiv.com/subscribe" rel="noopener">Send me the weekly brief</a>
           </div>
-        </div>
-      </section>
-
-      <section id="about">
-        <h2>About this site</h2>
-        <p class="intro">Valley Rate Watch is a free, independent resource for people buying or owning a home in the Phoenix area. The calculators and guides are here to help you understand mortgages before you talk to anyone. It doesn’t make loans, quote rates, or take loan applications.</p>
-      </section>
-    </main>
-  </div>
-
-  <div id="view-payoff" hidden>
-    <div class="page-head">
-      <h1>Pay off your mortgage early</h1>
-      <p class="lede">See how extra payments change your payoff date, your total interest, and your balance year by year.</p>
-    </div>
-    <div class="po">
-      <div class="calc">
-        <h2>Your loan</h2>
-        <div class="fields">
-          <div><label for="p-loan">Original loan amount ($)</label><input id="p-loan" type="number" inputmode="decimal" value="405000" min="0"></div>
-          <div><label for="p-rate">Interest rate (%)</label><input id="p-rate" type="number" inputmode="decimal" value="6.5" step="0.125" min="0"></div>
-          <div><label for="p-term">Loan term</label><select id="p-term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
-          <div><label for="p-extra">Extra per month ($)</label><input id="p-extra" type="number" inputmode="decimal" value="200" min="0"></div>
-          <div style="grid-column:1/-1"><label for="p-lump">One-time extra payment now ($)</label><input id="p-lump" type="number" inputmode="decimal" value="0" min="0"></div>
-        </div>
-        <p class="note">Starting numbers are examples. Enter your own. Check with your lender that extra payments go to principal and that your loan has no prepayment penalty.</p>
       </div>
-      <div>
-        <div class="stats" aria-live="polite">
-          <div class="stat"><small>Regular payment (P&amp;I)</small><b id="s-pay">$0</b></div>
-          <div class="stat"><small>Paid off in</small><b id="s-time">0</b></div>
-          <div class="stat hi"><small>Interest saved</small><b id="s-int">$0</b></div>
-          <div class="stat hi"><small>Time saved</small><b id="s-saved">0</b></div>
-        </div>
-        <svg class="chart" id="chart" viewBox="0 0 600 240" role="img" aria-label="Chart of remaining loan balance over time, with and without extra payments"></svg>
-        <div class="legend"><span><i style="background:var(--muted)"></i>Standard payments</span><span><i style="background:var(--accent)"></i>With extra payments</span></div>
-        <div class="tbl-top">
-          <h2 style="font-size:1.3rem">Amortization schedule</h2>
-          <div><label for="p-view" style="display:inline;margin-right:.5rem">View</label><select id="p-view"><option value="y">By year</option><option value="m">By month</option></select></div>
-        </div>
-        <div class="tw"><table><thead><tr><th id="th-first">Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="tbody"></tbody></table></div>
-        <p class="note">The schedule reflects your extra payments and ends when the loan is paid off. Taxes, insurance, and mortgage insurance aren’t included.</p>
-        <div class="nl"></div>
-        <div class="cta-row"><a class="btn ghost" href="#calculator">Back to payment calculator</a></div>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <div id="view-issues" hidden>
-    <div class="page-head"><h1>Newsletter issues</h1><p class="lede">The weekly Valley rate brief. These first three are drafts of what subscribers will receive.</p></div>
-    <div class="ilist" style="max-width:44rem;padding-bottom:3rem">
-      <a href="#issue-1"><small>Draft · Rates</small><b>Rates dipped to 7.21%. What that means for a Phoenix payment.</b><span>A $405,000 loan at 7.21% versus 6.23%, and what the 2027 loan limit change means.</span></a>
-      <a href="#issue-2"><small>Draft · Paying it off</small><b>Could $200 a month take six years off your loan?</b><span>Worked numbers for extra payments, plus what to check first.</span></a>
-      <a href="#issue-3"><small>Draft · Loan programs</small><b>Temporary buydowns: a payment break with a catch.</b><span>How a 2-1 buydown changes your first two years of payments.</span></a>
-    </div>
-  </div>
-
-  <div id="view-issue-1" hidden>
-    <article class="issue">
-      <a class="link" href="#issues">All issues</a><br>
-      <span class="draftbar" style="margin-top:.8rem">DRAFT · rate figures as of Nov. 25, 2026</span>
-      <h1>Rates dipped to 7.21%. What that means for a Phoenix payment.</h1>
-      <p class="meta">Valley Rate Watch · Weekly brief</p>
-      <h2>This week</h2>
-      <p>Freddie Mac’s weekly survey put the average 30-year fixed rate at 7.21% for the week ending November 25. That’s down from 7.28% the week before, and up from 6.23% a year earlier. These are national averages from loan applications, not a quote for any one borrower.</p>
-      <h2>What it does to a payment</h2>
-      <p>Take a $450,000 home with 10% down. That’s a $405,000 loan. Here’s the principal and interest on a 30-year fixed loan at a few rates:</p>
-      <div class="tw"><table class="mini"><thead><tr><th>Rate</th><th>Monthly P&amp;I</th><th>Compared with 7.21%</th></tr></thead><tbody>
-        <tr><td>6.23%</td><td>$2,488</td><td>−$263 a month</td></tr>
-        <tr><td>6.71%</td><td>$2,616</td><td>−$136 a month</td></tr>
-        <tr><td>7.21%</td><td>$2,752</td><td>Baseline</td></tr>
-        <tr><td>7.71%</td><td>$2,890</td><td>+$138 a month</td></tr>
-      </tbody></table></div>
-      <p>A one-point swing is about $263 a month, or roughly $3,160 a year, on this loan. Taxes, insurance, and HOA dues come on top. <a class="link" href="#calculator">Try your own numbers.</a></p>
-      <h2>One local number</h2>
-      <div class="editor">Add one Phoenix-area figure here before sending, with its source. For example, the median sale price or days on market from ARMLS or Maricopa County data.</div>
-      <h2>One thing explained: the conforming loan limit</h2>
-      <p>The conforming loan limit is the largest loan Fannie Mae and Freddie Mac can buy. Loans above it are called jumbo loans and are often underwritten and priced differently. Reports on the Federal Housing Finance Agency’s announcement say the 2027 limit for one-unit homes in most of the country rises to $855,400, up $22,650. Higher-cost areas have their own limits.</p>
-      <div class="editor"><b>Check before sending:</b> confirm the Freddie Mac rate on freddiemac.com/pmms, confirm the 2027 limit on fhfa.gov, and add the local number.</div>
-      <p class="note">Educational only. Not a rate quote, loan offer, or financial advice.</p>
-      <div class="nl"></div>
-      <p style="margin-top:1.5rem"><a class="btn ghost" href="#issue-2">Next: could extra payments save you years?</a></p>
-    </article>
-  </div>
-
-  <div id="view-issue-2" hidden>
-    <article class="issue">
-      <a class="link" href="#issues">All issues</a><br>
-      <span class="draftbar" style="margin-top:.8rem">DRAFT · update the rate before sending</span>
-      <h1>Could $200 a month take six years off your loan?</h1>
-      <p class="meta">Valley Rate Watch · Weekly brief</p>
-      <h2>The setup</h2>
-      <p>Same example loan: $405,000, 30-year fixed, at 7.21%. Paying only the required amount, you’d pay about $585,700 in interest over the life of the loan. That’s more than the loan itself, which surprises a lot of buyers.</p>
-      <h2>What extra payments change</h2>
-      <div class="tw"><table class="mini"><thead><tr><th>Extra each month</th><th>Paid off in</th><th>Interest saved</th></tr></thead><tbody>
-        <tr><td>$0</td><td>30 years</td><td>Baseline</td></tr>
-        <tr><td>$100</td><td>26 yr 9 mo</td><td>about $77,000</td></tr>
-        <tr><td>$200</td><td>24 yr 3 mo</td><td>about $133,600</td></tr>
-      </tbody></table></div>
-      <p>Extra principal early in the loan matters most, because interest is charged on a balance that’s still large. At a lower rate, the savings would be smaller. <a class="link" href="#payoff">Run your own numbers on the payoff page.</a></p>
-      <h2>Before you send extra money</h2>
-      <ul>
-        <li>Ask your servicer to apply it to principal. Some default to paying it toward next month’s payment.</li>
-        <li>Check your loan for a prepayment penalty. They’re uncommon on many loans, but not unheard of.</li>
-        <li>Compare it with other uses of the money, such as an emergency fund, higher-interest debt, or a retirement match. Paying down a mortgage isn’t always the best use of cash.</li>
-      </ul>
-      <h2>One thing explained: principal-only payments</h2>
-      <p>A principal-only payment goes straight toward what you owe, instead of toward interest or future installments. It’s the way extra payments shorten a loan.</p>
-      <div class="editor"><b>Check before sending:</b> update the rate and recalculate with the payoff page if it has changed.</div>
-      <p class="note">Educational only. Not financial advice.</p>
-      <div class="nl"></div>
-      <p style="margin-top:1.5rem"><a class="btn ghost" href="#issue-3">Next: temporary buydowns</a></p>
-    </article>
-  </div>
-
-  <div id="view-issue-3" hidden>
-    <article class="issue">
-      <a class="link" href="#issues">All issues</a><br>
-      <span class="draftbar" style="margin-top:.8rem">DRAFT · update the rate before sending</span>
-      <h1>Temporary buydowns: a payment break with a catch.</h1>
-      <p class="meta">Valley Rate Watch · Weekly brief</p>
-      <h2>What it is</h2>
-      <p>A 2-1 buydown lowers your interest rate by two points in the first year and one point in the second. The rate then returns to the full “note rate” for the rest of the loan. The money to cover the difference is usually paid upfront, often by a seller or builder, and held in an account that tops up your payments.</p>
-      <h2>An example</h2>
-      <p>On a $405,000 loan with a 7.21% note rate:</p>
-      <div class="tw"><table class="mini"><thead><tr><th>Period</th><th>Rate</th><th>Monthly P&amp;I</th></tr></thead><tbody>
-        <tr><td>Year 1</td><td>5.21%</td><td>$2,226</td></tr>
-        <tr><td>Year 2</td><td>6.21%</td><td>$2,483</td></tr>
-        <tr><td>Year 3 and after</td><td>7.21%</td><td>$2,752</td></tr>
-      </tbody></table></div>
-      <p>That’s about $525 a month of relief in year one and about $269 in year two, or roughly $9,500 over two years. Someone, usually the seller or builder, pays that up front.</p>
-      <h2>The catch</h2>
-      <ul>
-        <li>The payment steps up. By year three it’s about $525 higher than year one, so you need to be comfortable with the full payment.</li>
-        <li>Lenders usually qualify you based on the full note rate, not the reduced one. Ask how yours does it.</li>
-        <li>Some buyers plan to refinance if rates fall. That isn’t guaranteed.</li>
-        <li>Compare it with other uses of the same seller credit, like a permanent rate reduction or closing cost help. The best choice depends on how long you’ll keep the loan.</li>
-      </ul>
-      <div class="editor"><b>Check before sending:</b> update the note rate and recalculate each year’s payment, and confirm how the lender or builder structures the buydown.</div>
-      <p class="note">Educational only. Not a loan offer or financial advice.</p>
-      <div class="nl"></div>
-      <p style="margin-top:1.5rem"><a class="btn ghost" href="#issues">Back to all issues</a></p>
-    </article>
-  </div>
-
+    <section id="about">
+      <h2>About this site</h2>
+      <p class="intro">Valley Rate Watch is a free, independent resource for people buying or owning a home in the Phoenix area. The calculators and guides are here to help you understand mortgages before you talk to anyone. It doesn’t make loans, quote rates, or take loan applications.</p>
+    </section>
+  </main>
   <footer>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/mortgage-payment-calculator/">Payment</a><a href="/pay-off-mortgage-early/">Payoff</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/newsletter/issues/">Sample issues</a></nav>
     <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
     <p>Contact: hello@valleyratewatch.com</p>
     <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
   </footer>
 </div>
-
-<script>
-(function(){
-  function $(i){return document.getElementById(i)}
-  function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
-  function num(el){var v=parseFloat(el.value);return isFinite(v)&&v>0?v:0}
-  function pmt(L,rate,n){var r=rate/100/12;if(L<=0)return 0;return r===0?L/n:L*r/(1-Math.pow(1+r,-n))}
-  function dur(m){var y=Math.floor(m/12),mo=m%12;return (y?y+" yr ":"")+(mo||!y?mo+" mo":"")}
-
-  /* Payment calculator */
-  var ids=["price","down","rate","term","tax","ins"],el={};
-  ids.forEach(function(i){el[i]=$(i)});
-  function calc(){
-    var price=num(el.price),down=Math.min(num(el.down),100),rate=num(el.rate),years=parseInt(el.term.value,10)||30;
-    var loan=price*(1-down/100),n=years*12,pi=pmt(loan,rate,n),extra=num(el.tax)+num(el.ins);
-    $("total").textContent=money(pi+extra);$("pi").textContent=money(pi);$("extra").textContent=money(extra);$("loan").textContent=money(loan);
-    var h="";
-    [-1,-0.5,0.5,1].forEach(function(d){
-      var r2=Math.max(rate+d,0),p2=pmt(loan,r2,n),diff=p2-pi,cls=diff>0?"up":"down",sign=diff>0?"+":"\u2212";
-      h+="<div><span>"+r2.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+"%</span><b>"+money(p2)+" <span class='"+cls+"'>("+sign+money(Math.abs(diff))+")</span></b></div>";
-    });
-    $("whatif").innerHTML=h;
-  }
-  ids.forEach(function(i){el[i].addEventListener("input",calc);el[i].addEventListener("change",calc)});
-  calc();
-
-  /* Payoff and amortization */
-  var pi_=["p-loan","p-rate","p-term","p-extra","p-lump","p-view"],pe={};
-  pi_.forEach(function(i){pe[i]=$(i)});
-  function schedule(L,rate,base,extra,lump){
-    var r=rate/100/12,bal=Math.max(L-lump,0),rows=[],tot=0,m=0;
-    while(bal>0.005&&m<1200){
-      var i=bal*r,p=base-i+extra;
-      if(p<=0)break;
-      if(p>bal)p=bal;
-      bal-=p;tot+=i;m++;rows.push({m:m,i:i,p:p,b:Math.max(bal,0)});
-    }
-    return {rows:rows,interest:tot,months:m};
-  }
-  function payoff(){
-    var L=num(pe["p-loan"]),rate=num(pe["p-rate"]),n=(parseInt(pe["p-term"].value,10)||30)*12,base=pmt(L,rate,n);
-    var std=schedule(L,rate,base,0,0),acc=schedule(L,rate,base,num(pe["p-extra"]),num(pe["p-lump"]));
-    $("s-pay").textContent=money(base);$("s-time").textContent=dur(acc.months);
-    $("s-int").textContent=money(Math.max(std.interest-acc.interest,0));$("s-saved").textContent=dur(Math.max(std.months-acc.months,0));
-    drawChart(L,std,acc);
-    var view=pe["p-view"].value,h="";
-    $("th-first").textContent=view==="y"?"Year":"Month";
-    if(view==="m"){
-      acc.rows.forEach(function(x){h+="<tr><td>"+x.m+"</td><td>"+money(x.p)+"</td><td>"+money(x.i)+"</td><td>"+money(x.b)+"</td></tr>"});
-    }else{
-      var y=1,sp=0,si=0;
-      acc.rows.forEach(function(x,k){
-        sp+=x.p;si+=x.i;
-        if(x.m%12===0||k===acc.rows.length-1){h+="<tr><td>"+Math.ceil(x.m/12)+"</td><td>"+money(sp)+"</td><td>"+money(si)+"</td><td>"+money(x.b)+"</td></tr>";sp=0;si=0}
-      });
-    }
-    $("tbody").innerHTML=h||"<tr><td colspan='4'>Enter a loan amount to see a schedule.</td></tr>";
-  }
-  function drawChart(L,std,acc){
-    var W=600,H=240,l=52,r=12,t=12,b=28,mx=Math.max(std.months,acc.months,12),pw=W-l-r,ph=H-t-b;
-    function X(m){return l+pw*m/mx}function Y(v){return t+ph*(1-(L>0?v/L:0))}
-    function line(s,color,dash){
-      var d="M"+X(0).toFixed(1)+" "+Y(L).toFixed(1);
-      s.rows.forEach(function(x){d+=" L"+X(x.m).toFixed(1)+" "+Y(x.b).toFixed(1)});
-      return "<path d='"+d+"' fill='none' stroke='"+color+"' stroke-width='3' stroke-linejoin='round'"+(dash?" stroke-dasharray='"+dash+"'":"")+"/>";
-    }
-    var g="";
-    for(var k=0;k<=4;k++){var v=L*k/4,yy=Y(v);g+="<line x1='"+l+"' x2='"+(W-r)+"' y1='"+yy+"' y2='"+yy+"' stroke='var(--line)'/><text x='"+(l-6)+"' y='"+(yy+4)+"' text-anchor='end'>"+(L>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1000)+"k")+"</text>"}
-    var step=Math.max(1,Math.ceil(mx/12/6));
-    for(var yr=0;yr<=mx/12;yr+=step){g+="<text x='"+X(yr*12)+"' y='"+(H-8)+"' text-anchor='middle'>"+yr+" yr</text>"}
-    $("chart").innerHTML=g+line(std,"var(--muted)","6 5")+line(acc,"var(--accent)","");
-  }
-  pi_.forEach(function(i){pe[i].addEventListener("input",payoff);pe[i].addEventListener("change",payoff)});
-  payoff();
-
-  /* Freddie Mac rate board. To update each week, edit only this RATES block. */
-  var RATES={
-    y30:{label:"30-year fixed",asof:"Nov. 25, 2026",yearAgo:6.23,series:[["Oct 29",7.24],["Nov 5",7.18],["Nov 12",7.11],["Nov 19",7.28],["Nov 25",7.21]]},
-    y15:{label:"15-year fixed",asof:"Nov. 12, 2026",yearAgo:5.49,series:[["Oct 15",6.71],["Oct 22",6.68],["Oct 29",6.60],["Nov 5",6.57],["Nov 12",6.45]]}
-  };
-  function spark(s){
-    var W=120,H=36,p=5,v=s.map(function(x){return x[1]}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=(mx-mn)||1,pts=[];
-    v.forEach(function(y,i){pts.push([(i*(W-2*p)/(v.length-1)+p).toFixed(1),(p+(mx-y)/rg*(H-2*p)).toFixed(1)])});
-    var last=pts[pts.length-1];
-    return "<svg class='spark' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='Last "+v.length+" weeks: "+v[0].toFixed(2)+"% to "+v[v.length-1].toFixed(2)+"%'><polyline points='"+pts.map(function(q){return q.join(",")}).join(" ")+"' fill='none' stroke='var(--accent)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='"+last[0]+"' cy='"+last[1]+"' r='4' fill='var(--sun)' stroke='var(--accent)' stroke-width='1.5'/></svg>";
-  }
-  function board(){
-    var h="";
-    ["y30","y15"].forEach(function(k){
-      var d=RATES[k],n=d.series.length,cur=d.series[n-1][1],prev=d.series[n-2][1],diff=cur-prev,flat=Math.abs(diff)<0.005;
-      var cls=flat?"":(diff>0?"up":"down"),arrow=flat?"No change":(diff>0?"\u25B2 ":"\u25BC ")+Math.abs(diff).toFixed(2)+" from prior week";
-      h+="<div class='tile'><div class='tl'>"+d.label+"</div><div class='tv'>"+cur.toFixed(2)+"%</div>"+spark(d.series)+"<div class='tc "+cls+"'>"+arrow+"</div><div class='ty'>"+d.yearAgo.toFixed(2)+"% a year ago \u00b7 week ending "+d.asof+"</div><button type='button' class='use' data-rate='"+cur.toFixed(2)+"'>Use "+cur.toFixed(2)+"% in the calculator</button></div>";
-    });
-    $("board").innerHTML=h;
-  }
-  board();
-  $("board").addEventListener("click",function(e){
-    var b=e.target.closest("[data-rate]");if(!b)return;
-    el.rate.value=b.getAttribute("data-rate");
-    var t=b.parentNode.querySelector(".tl").textContent;
-    el.term.value=t.indexOf("15")===0?"15":"30";
-    calc();$("calculator").scrollIntoView();
-  });
-
-  /* Newsletter call to action, shown at the end of every article */
-  function nlHtml(){
-    return "<h3>Get the Phoenix rate brief, free</h3><p>One short email a week for Phoenix-area buyers and homeowners. No sales pitch, just clear numbers in plain English.</p><ul><li>This week\u2019s mortgage rates and what moved</li><li>A real payment example, with the math shown</li><li>One loan term or program explained, no jargon</li></ul><a class='btn' href='https://valleyratewatch.beehiiv.com/subscribe' rel='noopener'>Send me the weekly brief</a><p class='fine'>Free. One email a week. No spam, and you can unsubscribe anytime.</p>";
-  }
-  var gt=document.querySelector("#guides .topics");
-  if(gt){gt.insertAdjacentHTML("afterend","<div class='nl'></div>")}
-  Array.prototype.forEach.call(document.querySelectorAll(".nl"),function(n){n.innerHTML=nlHtml()});
-
-  /* Pages by hash */
-  var home=$("view-home");
-  var views={"payoff":["view-payoff","Pay off your mortgage early"],"issues":["view-issues","Newsletter issues"],"issue-1":["view-issue-1","Rates dipped to 7.21%"],"issue-2":["view-issue-2","Could $200 a month take six years off your loan?"],"issue-3":["view-issue-3","Temporary buydowns"]};
-  function route(){
-    var h=location.hash.replace("#",""),v=views[h];
-    home.hidden=!!v;
-    Object.keys(views).forEach(function(k){$(views[k][0]).hidden=(k!==h)});
-    document.title=v?v[1]+" | Valley Rate Watch":"Valley Rate Watch | Phoenix mortgage rates, explained";
-    if(v){window.scrollTo(0,0)}
-    else if(h&&$(h)){$(h).scrollIntoView()}
-    else{window.scrollTo(0,0)}
-  }
-  window.addEventListener("hashchange",route);route();
-
-  /* Theme toggle */
-  $("theme").addEventListener("click",function(){
-    var root=document.documentElement,cur=root.getAttribute("data-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-    root.setAttribute("data-theme",cur==="dark"?"light":"dark");
-  });
-})();
-</script>
+<script src="/assets/rates.js"></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
