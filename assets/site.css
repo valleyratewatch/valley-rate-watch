@@ -247,3 +247,4 @@ nav details.dd[aria-current="page"] summary{color:var(--ink);box-shadow:0 2px 0 
 nav{align-items:center}
 nav details.dd summary{line-height:inherit}
 nav details.dd summary{display:inline-block}
+.srctbl td,.srctbl th{white-space:normal;text-align:left;vertical-align:top;padding:.6rem .6rem}.srctbl td:first-child{min-width:12rem}.srctbl{min-width:34rem}
