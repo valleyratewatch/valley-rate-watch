@@ -1,0 +1,395 @@
+/* Phoenix housing market data. The monthly update edits only this MARKET object.
+   Every figure comes from the source named beside it; never enter a number you cannot source. */
+var MARKET={
+ "updated": "Nov. 30, 2026",
+ "period": "October 2026",
+ "realtor": {
+  "label": "Realtor.com listing data via FRED (Phoenix-Mesa-Scottsdale metro)",
+  "url": "https://fred.stlouisfed.org/data/ACTLISCOU38060",
+  "months": [
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10"
+  ],
+  "active": [
+   15263,
+   16064,
+   15085,
+   15866,
+   17389,
+   18702,
+   19982,
+   20347,
+   19379,
+   18159,
+   16831,
+   17144,
+   18845,
+   18975,
+   17451,
+   18946,
+   19363,
+   19695,
+   19949,
+   19517,
+   18731,
+   17661,
+   17707,
+   18437,
+   20646
+  ],
+  "newListings": [
+   7032,
+   6292,
+   4382,
+   8300,
+   8420,
+   8516,
+   8568,
+   6804,
+   6442,
+   5814,
+   6068,
+   7066,
+   7566,
+   6400,
+   4954,
+   8556,
+   8430,
+   8670,
+   8174,
+   7452,
+   6870,
+   5854,
+   6104,
+   7322,
+   6708
+  ],
+  "listPrice": [
+   519450,
+   515000,
+   499995,
+   512450,
+   515000,
+   520000,
+   525000,
+   525000,
+   520000,
+   505000,
+   499000,
+   499000,
+   494997,
+   489000,
+   482500,
+   489000,
+   494993,
+   497850,
+   499000,
+   498000,
+   489500,
+   481945,
+   475000,
+   475000,
+   475000
+  ]
+ },
+ "pr": {
+  "label": "Phoenix REALTORS (single-family, via AZ Big Media, Nov. 28, 2026)",
+  "url": "https://azbigmedia.com/real-estate/metro-phoenix-home-sales-drop-in-october-flattening-year-to-date-uptick/",
+  "medianYTD": 480000,
+  "medianMonthChange": -1.0,
+  "inventory": 23044,
+  "inventoryYoY": 10.6,
+  "monthsSupply": 4.6,
+  "monthsSupplyPrev": 4.1,
+  "dom": 76,
+  "domPrev": 79,
+  "closedYoY": -17.9,
+  "pendingYoY": -45.9,
+  "newListYoY": -9.0,
+  "listPct": 98,
+  "afford": 70,
+  "affordPrev": 76
+ },
+ "cmx": {
+  "label": "Cromford Market Index and ARMLS-based figures (via AZ Big Media, Nov. 18, 2026)",
+  "url": "https://azbigmedia.com/real-estate/metro-phoenix-housing-market-shifts-deeper-into-buyers-territory/",
+  "activeListings": 27427,
+  "activeYoY": 6.8,
+  "underContract": 6347,
+  "underContractYoY": -13.5,
+  "closed": 5155,
+  "closedYoY": -9.8,
+  "medianPrice": 448000,
+  "medianYoY": -1.5,
+  "cmi": [
+   [
+    "Oct 2024",
+    92.6
+   ],
+   [
+    "Oct 2025",
+    78.8
+   ],
+   [
+    "Oct 2026",
+    70.1
+   ]
+  ],
+  "daysToContract": 50,
+  "daysToContractPrev": 53
+ },
+ "cities": [
+  {
+   "n": "Scottsdale",
+   "closed": 325,
+   "median": 1100000,
+   "pct": 97,
+   "dom": 83
+  },
+  {
+   "n": "Phoenix",
+   "closed": 1034,
+   "median": 470000,
+   "pct": 98,
+   "dom": 68
+  },
+  {
+   "n": "Gilbert",
+   "closed": 185,
+   "median": 605000,
+   "pct": 98,
+   "dom": 76
+  },
+  {
+   "n": "Chandler",
+   "closed": 178,
+   "median": 513000,
+   "pct": 98,
+   "dom": 59
+  }
+ ],
+ "cityYTD": [
+  {
+   "n": "Phoenix",
+   "median": 485000,
+   "chg": 0.0,
+   "dom": 65,
+   "domPrev": 66
+  },
+  {
+   "n": "Scottsdale",
+   "median": 1250000,
+   "chg": 5.9,
+   "dom": 82,
+   "domPrev": 79
+  },
+  {
+   "n": "Mesa",
+   "median": 486250,
+   "chg": -0.8,
+   "dom": 65,
+   "domPrev": 68
+  },
+  {
+   "n": "Avondale",
+   "median": 419340,
+   "chg": 0.1,
+   "dom": 81,
+   "domPrev": 77
+  },
+  {
+   "n": "Buckeye",
+   "median": 400000,
+   "chg": -2.0,
+   "dom": 86,
+   "domPrev": 81
+  },
+  {
+   "n": "Peoria",
+   "median": 530000,
+   "chg": 0.2,
+   "dom": 73,
+   "domPrev": 73
+  }
+ ],
+ "zillow": {
+  "label": "Zillow typical home values via Stacker (published Sept. 21, 2026)",
+  "url": "https://stacker.com/stories/arizona/phoenix/cities-fastest-growing-home-prices-phoenix-metro-area-0",
+  "period": "Aug. 2026",
+  "rows": [
+   [
+    "Paradise Valley",
+    3522707,
+    11.7
+   ],
+   [
+    "Aguila",
+    484167,
+    8.0
+   ],
+   [
+    "Fort McDowell",
+    1031063,
+    6.1
+   ],
+   [
+    "Arlington",
+    444900,
+    6.1
+   ],
+   [
+    "Gila Bend",
+    217368,
+    3.4
+   ],
+   [
+    "Scottsdale",
+    851107,
+    2.9
+   ],
+   [
+    "Carefree",
+    1272336,
+    2.3
+   ],
+   [
+    "Cave Creek",
+    1044391,
+    2.1
+   ],
+   [
+    "Rio Verde",
+    829587,
+    1.8
+   ],
+   [
+    "New River",
+    757416,
+    1.5
+   ],
+   [
+    "Oracle",
+    517888,
+    1.4
+   ],
+   [
+    "Fountain Hills",
+    660663,
+    1.2
+   ],
+   [
+    "Tonopah",
+    411452,
+    1.2
+   ],
+   [
+    "Litchfield Park",
+    514723,
+    0.2
+   ],
+   [
+    "Queen Creek",
+    627355,
+    0.1
+   ],
+   [
+    "Gilbert",
+    566873,
+    -0.3
+   ],
+   [
+    "Tempe",
+    461342,
+    -0.6
+   ],
+   [
+    "Coolidge",
+    268534,
+    -0.7
+   ],
+   [
+    "San Manuel",
+    153213,
+    -0.7
+   ],
+   [
+    "Goodyear",
+    462929,
+    -0.8
+   ],
+   [
+    "Wickenburg",
+    505449,
+    -0.8
+   ],
+   [
+    "Peoria",
+    480596,
+    -0.8
+   ],
+   [
+    "Waddell",
+    510000,
+    -0.8
+   ],
+   [
+    "Mesa",
+    429657,
+    -0.9
+   ],
+   [
+    "Anthem",
+    558811,
+    -1.0
+   ],
+   [
+    "Avondale",
+    394129,
+    -1.3
+   ],
+   [
+    "Casa Grande",
+    316044,
+    -1.3
+   ],
+   [
+    "Glendale",
+    401811,
+    -1.4
+   ],
+   [
+    "Eloy",
+    270351,
+    -1.5
+   ],
+   [
+    "Superior",
+    185811,
+    -2.1
+   ]
+  ]
+ }
+};

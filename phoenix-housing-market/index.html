@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phoenix housing market: prices, inventory, buyers and mortgage costs</title>
+<meta name="description" content="Monthly Phoenix-area housing data in plain English: prices, inventory, days on market, buyer demand, rates for conventional, FHA and VA loans, and which cities are rising or slowing.">
+<link rel="canonical" href="https://valleyratewatch.com/phoenix-housing-market/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valley Rate Watch">
+<meta property="og:title" content="Phoenix housing market: prices, inventory, buyers and mortgage costs">
+<meta property="og:description" content="Monthly Phoenix-area housing data in plain English: prices, inventory, days on market, buyer demand, rates for conventional, FHA and VA loans, and which cities are rising or slowing.">
+<meta property="og:url" content="https://valleyratewatch.com/phoenix-housing-market/">
+<meta property="og:image" content="https://valleyratewatch.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=39c16183">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Phoenix housing market: prices, inventory, buyers and mortgage costs", "url": "https://valleyratewatch.com/phoenix-housing-market/"}</script>
+</head>
+<body>
+<div class="ratestrip" id="ratestrip"></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
+    <div class="hr"><nav aria-label="Main"><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/" aria-current="page">Phoenix market</a><details class="dd"><summary>Calculators</summary><div class="ddm"><a href="/mortgage-payment-calculator/">Monthly payment</a><a href="/how-much-house-can-i-afford-phoenix/">How much can I afford?</a><a href="/pay-off-mortgage-early/">Extra payments</a><a href="/closing-costs-arizona-buyers/">Closing costs</a><a class="all" href="/calculators/">All calculators</a></div></details><a href="/guides/">Guides</a><a class="navcta" href="/newsletter/">Subscribe</a></nav></div>
+  </header>
+  <p class="crumbs"><a href="/">Home</a> / Phoenix housing market</p>
+  <main class="mkpage">
+    <div class="page-head">
+      <h1>Phoenix housing market, explained</h1>
+      <p class="lede">Prices, inventory, buyer demand and mortgage costs for the Phoenix area, each with its source. Updated once a month.</p>
+      <p class="mkcap">Latest data: <strong id="mk-per">…</strong> · Page last updated <strong id="mk-upd">…</strong> · Rates in the bar at the top update every week.</p>
+    </div>
+    <div id="mk-root">
+    <div class="mkgrid" id="mk-cards"></div>
+    <p class="srcline">Sources use different definitions (single-family only vs all homes, metro vs city), so compare each figure only with its own year-ago number.</p>
+
+    <h2>Prices</h2>
+    <p class="mkcap" id="t-price"></p>
+    <div class="chart" id="ch-price"></div>
+    <p class="srcline">Median listing price, Phoenix-Mesa-Scottsdale metro. Source: <a class="link" href="https://fred.stlouisfed.org/data/MEDLISPRI38060" rel="noopener">Realtor.com via FRED</a>. Listing prices are asking prices, not sale prices.</p>
+
+    <h2>Homes for sale</h2>
+    <div class="mktwo">
+      <div><h3>Active listings</h3><p class="mkcap" id="t-active"></p><div class="chart" id="ch-active"></div></div>
+      <div><h3>New listings per month</h3><p class="mkcap" id="t-new"></p><div class="chart" id="ch-new"></div></div>
+    </div>
+    <p class="srcline">Source: <a class="link" href="https://fred.stlouisfed.org/data/ACTLISCOU38060" rel="noopener">Realtor.com via FRED</a>, Phoenix-Mesa-Scottsdale metro.</p>
+
+    <h2>Buyer demand</h2>
+    <p class="mkcap" id="t-demand"></p>
+    <div class="mkbox">
+      <h3>Cromford Market Index, every October</h3>
+      <div id="cmi-bars"></div>
+      <p class="srcline">The index compares buyer demand with seller supply. Readings under 100 are described as buyer-leaning, and over 100 as seller-leaning. It describes the past and does not predict anything. Source: <a class="link" href="https://azbigmedia.com/real-estate/metro-phoenix-housing-market-shifts-deeper-into-buyers-territory/" rel="noopener">AZ Big Media citing Cromford</a>.</p>
+    </div>
+    <p class="srcline">Nobody publishes a count of buyers, so contracts, closed sales and the affordability index are the best public stand-ins for the buyer pool.</p>
+
+    <h2>Mortgage costs</h2>
+    <div class="mktwo">
+      <div><h3>Freddie Mac 30-year fixed, weekly</h3><div class="chart" id="ch-rate"></div></div>
+      <div><h3>Rates by loan type</h3><div class="mkbox" id="loan-bars"></div><p class="srcline">Freddie Mac for conventional loans. FHA and VA are Mortgage News Daily’s daily index, a different source, so compare with care. National averages, not quotes.</p></div>
+    </div>
+    <div class="mkbox" id="payments">
+      <h3>What the median home costs per month</h3>
+      <div class="paygrid"><div><small>Payment now</small><b class="big" id="mp-now">…</b></div><div><small>A year ago</small><b class="big" id="mp-ago">…</b></div><div><small>Change</small><b class="big" id="mp-diff">…</b></div></div>
+      <p class="srcline" id="mp-note"></p>
+    </div>
+    <div class="seg" id="pn-seg" role="group" aria-label="Down payment"><button type="button" data-dp="5" aria-pressed="false">5% down</button><button type="button" data-dp="10" aria-pressed="true">10% down</button><button type="button" data-dp="20" aria-pressed="false">20% down</button></div>
+    <div class="tablewrap"><table class="numtbl"><thead><tr><th>Home price</th><th>Payment now</th><th>A year ago</th><th>Change</th></tr></thead><tbody id="pn-body"></tbody></table></div>
+    <p class="srcline">Principal and interest only, 30-year fixed with <span id="pn-dp">10%</span> down, at the Freddie Mac rate now and a year ago. Taxes, insurance, HOA and mortgage insurance are extra. Use the <a class="link" href="/calculators/">calculators</a> for your own numbers.</p>
+
+    <h2>Hot and slow areas</h2>
+    <p class="mkcap">One-year change in typical home value (<span id="zill-per"></span>), Zillow data. Smaller towns swing more on fewer sales, and several of the fastest gains are in small or high-priced communities.</p>
+    <div class="mktwo">
+      <div class="mkbox"><h3>Biggest gains</h3><div id="hot"></div></div>
+      <div class="mkbox"><h3>Biggest declines</h3><div id="slow"></div></div>
+    </div>
+    <p class="srcline">Source: <a class="link" href="https://stacker.com/stories/arizona/phoenix/cities-fastest-growing-home-prices-phoenix-metro-area-0" rel="noopener">Stacker, using Zillow data</a>.</p>
+    <h3>Larger cities, single-family, year to date</h3>
+    <div class="tablewrap"><table class="numtbl"><thead><tr><th>City</th><th>Median price</th><th>Change</th><th>Days on market</th></tr></thead><tbody id="city-ytd"></tbody></table></div>
+    <h3>October snapshot</h3>
+    <div class="tablewrap"><table class="numtbl"><thead><tr><th>City</th><th>Closed sales</th><th>Median</th><th>Of list price</th><th>Days</th></tr></thead><tbody id="city-oct"></tbody></table></div>
+    <p class="srcline">Sources: <a class="link" href="https://azbigmedia.com/real-estate/metro-phoenix-home-sales-drop-in-october-flattening-year-to-date-uptick/" rel="noopener">Phoenix REALTORS via AZ Big Media</a> (year to date) and <a class="link" href="https://azbigmedia.com/real-estate/metro-phoenix-housing-market-shifts-deeper-into-buyers-territory/" rel="noopener">AZ Big Media</a> (October).</p>
+
+    <h2>How to use this page</h2>
+    <ul class="srcs">
+      <li>It is a monthly snapshot of published data. It does not predict prices, rates, or the right time to buy.</li>
+      <li>Each figure comes from the source named beside it. Where sources disagree, it is usually because they count different homes or time periods.</li>
+      <li>To see what a price means for your payment, try the <a class="link" href="/mortgage-payment-calculator/">payment calculator</a> or the <a class="link" href="/how-much-house-can-i-afford-phoenix/">affordability calculator</a>. Property tax is covered in the <a class="link" href="/arizona-property-tax-maricopa/">Maricopa guide</a>.</li>
+    </ul>
+    <div class="nl"></div>
+    </div>
+  </main>
+  <footer>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+    <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
+    <p>Rates come from Freddie Mac’s weekly survey. Other figures cite their source on the page. Valley Rate Watch does not make loans or quote rates.</p>
+    <p>Contact: hello@valleyratewatch.com</p>
+    <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
+  </footer>
+</div>
+<script src="/assets/rates.js"></script>
+<script src="/assets/market.js"></script>
+<script src="/assets/site.js?v=309e7ff1"></script>
+</body>
+</html>
