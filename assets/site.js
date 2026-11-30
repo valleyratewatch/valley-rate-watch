@@ -247,9 +247,15 @@
     "program-guide":["Know which program fits before you talk to a lender","A weekly email that explains one loan program or term in plain English, plus this week’s rates. No sales pitch.","Get the weekly brief"],
     "local-costs":["Don’t get surprised at closing","Each Thursday: this week’s rates, a payment example with taxes and insurance, and one Arizona cost explained.","Send me the weekly brief"],
     "market-report":["Get next month’s numbers in your inbox","The Phoenix market figures, charted and explained, plus this week’s rates every Thursday.","Get the weekly brief"],
+    buyer:["Walk into the lender’s office prepared","The first-time buyer checklist, plus a Thursday email with this week’s rates and a real Phoenix payment example. Free.","Send me the checklist"],
+    checklist:["Get the one-page PDF checklist","We’ll email you the printable version, then a short Thursday brief with this week’s rates and one thing explained.","Email me the PDF"],
+    wait:["Waiting or buying? Follow the numbers, not the headlines","Each Thursday: the rate, what it does to a payment, and how Phoenix prices and inventory moved. Facts, no predictions.","Get the weekly brief"],
+    seller:["Know what buyers can afford at your price","Each Thursday: this week’s rates, what they do to a buyer’s payment, and how long Phoenix homes are taking to sell.","Get the weekly brief"],
+    investor:["Does the next Phoenix rental pencil out?","Each Thursday: this week’s rates, what they do to a rental’s cash flow, and Phoenix inventory and price trends.","Get the weekly brief"],
+    agents:["Send your clients the numbers, not the noise","A short Thursday email you can forward: rates, a payment example and one thing explained in plain English. No sales pitch.","Send me the weekly brief"],
     limits:["We’ll tell you when the limits change","Loan limits reset every January. The Thursday email covers the change, plus this week’s rates and what they do to a payment.","Get the weekly brief"]
   };
-  var PAGEHOOK={"/mortgage-payment-calculator/":"calculator","/how-much-house-can-i-afford-phoenix/":"calculator","/pay-off-mortgage-early/":"calculator","/phoenix-mortgage-rates/":"rates","/fha-vs-conventional-vs-va-loans/":"program-guide","/arizona-property-tax-maricopa/":"local-costs","/closing-costs-arizona-buyers/":"local-costs","/phoenix-housing-market/":"market-report"};
+  var PAGEHOOK={"/mortgage-payment-calculator/":"buyer","/how-much-house-can-i-afford-phoenix/":"buyer","/payment-on-450000-house-phoenix/":"buyer","/should-i-wait-for-mortgage-rates-phoenix/":"wait","/seller-net-proceeds-calculator-phoenix/":"seller","/rental-property-cash-flow-calculator-phoenix/":"investor","/first-time-home-buyer-checklist-phoenix/":"checklist","/for-agents-and-loan-officers-phoenix/":"agents","/pay-off-mortgage-early/":"calculator","/phoenix-mortgage-rates/":"rates","/fha-vs-conventional-vs-va-loans/":"program-guide","/arizona-property-tax-maricopa/":"local-costs","/closing-costs-arizona-buyers/":"local-costs","/phoenix-housing-market/":"market-report"};
   var slug=location.pathname.replace(/^\/|\/$/g,"").replace(/\.html$/,"")||"home";
   function signup(type){return "https://valleyratewatch.beehiiv.com/subscribe?utm_source=website&utm_medium="+encodeURIComponent(type)+"&utm_campaign="+encodeURIComponent(slug)}
   function nlHtml(type){
@@ -262,8 +268,9 @@
   });
   /* Calculator pages also get a box right under the calculator */
   var firstCalc=document.querySelector(".calc");
-  if(firstCalc&&(PAGEHOOK[location.pathname]==="calculator"||document.querySelector(".nl[data-hook='calculator']"))&&location.pathname!=="/"){
-    var mid=document.createElement("div");mid.className="nl nl-mid";mid.setAttribute("data-hook","calculator");mid.innerHTML=nlHtml("calculator");
+  var ph=PAGEHOOK[location.pathname];
+  if(firstCalc&&(ph==="calculator"||ph==="buyer")&&location.pathname!=="/"&&!document.querySelector(".nl-mid")){
+    var mid=document.createElement("div");mid.className="nl nl-mid";mid.setAttribute("data-hook",ph);mid.innerHTML=nlHtml(ph);
     firstCalc.parentNode.insertBefore(mid,firstCalc.nextSibling);
   }
   /* Any other signup link (home page, newsletter page) gets a tag too */
