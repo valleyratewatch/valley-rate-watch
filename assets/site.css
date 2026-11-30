@@ -155,12 +155,12 @@ footer nav{margin:.8rem 0}
 @media(max-width:23rem){.fields{grid-template-columns:1fr}}
 
 /* rate strip (top of every page) */
-.ratestrip{background:var(--ink);color:var(--bg);font-size:.88rem}
+.ratestrip{background:#0B2226;color:#E8F1EF;font-size:.88rem;border-bottom:1px solid #1D4E5F}
 .ratestrip .in{max-width:66rem;margin:0 auto;padding:.5rem 1.25rem;display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;align-items:center}
 .ratestrip b{font:700 1rem var(--head)}
 .ratestrip .rs{white-space:nowrap}
 .ratestrip .up{color:#FDBA74}.ratestrip .down{color:#86EFAC}
-.ratestrip a{color:var(--bg);margin-left:auto;font-weight:600;text-underline-offset:2px}
+.ratestrip a{color:#E8F1EF;margin-left:auto;font-weight:600;text-underline-offset:2px}
 .ratestrip small{opacity:.8}
 /* subscribe button in nav */
 nav a.navcta{background:var(--accent);color:var(--accent-ink);padding:.3rem .85rem;border-radius:2rem;font-weight:700}
@@ -248,3 +248,15 @@ nav{align-items:center}
 nav details.dd summary{line-height:inherit}
 nav details.dd summary{display:inline-block}
 .srctbl td,.srctbl th{white-space:normal;text-align:left;vertical-align:top;padding:.6rem .6rem}.srctbl td:first-child{min-width:12rem}.srctbl{min-width:34rem}
+
+/* rate strip: always dark, with a different color in each mode */
+.ratestrip{background:#0B2226;color:#F1F6F5;border-bottom:3px solid var(--sun)}
+.ratestrip b{color:#F5C24D}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ratestrip{background:#17474F;border-bottom-color:#7DE3EA}
+  :root:not([data-theme="light"]) .ratestrip b{color:#8FEAF0}
+  :root:not([data-theme="light"]) header{background:var(--panel);border-bottom:1px solid var(--line);margin:0 -1.25rem;padding-left:1.25rem;padding-right:1.25rem}
+}
+:root[data-theme="dark"] .ratestrip{background:#17474F;border-bottom-color:#7DE3EA}
+:root[data-theme="dark"] .ratestrip b{color:#8FEAF0}
+:root[data-theme="dark"] header{background:var(--panel);border-bottom:1px solid var(--line);margin:0 -1.25rem;padding-left:1.25rem;padding-right:1.25rem}
