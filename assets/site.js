@@ -8,7 +8,7 @@
 
   /* Old links like valleyratewatch.com/#payoff still work */
   if(location.pathname==="/"||location.pathname==="/index.html"){
-    var old={"payoff":"/pay-off-mortgage-early/","guides":"/guides/","issues":"/newsletter/issues/","issue-1":"/newsletter/issue-1/","issue-2":"/newsletter/issue-2/","issue-3":"/newsletter/issue-3/"};
+    var old={"payoff":"/pay-off-mortgage-early/","guides":"/guides/","issues":"/newsletter/","issue-1":"/newsletter/","issue-2":"/newsletter/","issue-3":"/newsletter/"};
     var oh=location.hash.replace("#","");
     if(old[oh]){location.replace(old[oh]);return}
   }
