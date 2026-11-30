@@ -144,3 +144,12 @@ footer nav{margin:.8rem 0}
 .whatif #whatif,.whatif #a-whatif{display:block}
 .whatif div,.split div{flex-wrap:wrap;gap:.1rem .8rem}
 .prose{overflow-wrap:anywhere}
+.fields{align-items:end}
+@media(max-width:34rem){
+  header{gap:.4rem}
+  nav{gap:.85rem;font-size:.9rem}
+  .cta-row .btn{flex:1 1 100%;text-align:center}
+  .calc{padding:1.1rem}
+  h1{font-size:clamp(1.9rem,8vw,2.4rem)}
+}
+@media(max-width:23rem){.fields{grid-template-columns:1fr}}
