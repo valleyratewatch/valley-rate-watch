@@ -5,6 +5,12 @@
   function pmt(L,rate,n){var r=rate/100/12;if(L<=0)return 0;return r===0?L/n:L*r/(1-Math.pow(1+r,-n))}
   function dur(m){var y=Math.floor(m/12),mo=m%12;return (y?y+" yr ":"")+(mo||!y?mo+" mo":"")}
   var calc=null;
+  function amort(L,rate,base,extra){
+    var r=rate/100/12,bal=L,m=0,tot=0;
+    while(bal>0.005&&m<1200){var i=bal*r,pr=base-i+extra;if(pr<=0)break;if(pr>bal)pr=bal;bal-=pr;tot+=i;m++}
+    return {months:m,interest:tot};
+  }
+  var BWNOTE=" Some servicers hold a biweekly payment until a full payment is in, and some charge a fee for a biweekly program. Making one extra monthly payment a year yourself has the same effect. This is an estimate.";
 
   /* Old links like valleyratewatch.com/#payoff still work */
   if(location.pathname==="/"||location.pathname==="/index.html"){
@@ -15,31 +21,41 @@
 
   /* Payment calculator */
   if($("price")){
-    var ids=["price","down","rate","term","tax","ins"],el={};
+    var ids=["price","down","rate","term","tax","ins","sched"],el={};
     ids.forEach(function(i){el[i]=$(i)});
     calc=function(){
       var price=num(el.price),down=Math.min(num(el.down),100),rate=num(el.rate),years=parseInt(el.term.value,10)||30;
       var loan=price*(1-down/100),n=years*12,pi=pmt(loan,rate,n),extra=num(el.tax)+num(el.ins);
-      $("total").textContent=money(pi+extra);$("pi").textContent=money(pi);$("extra").textContent=money(extra);$("loan").textContent=money(loan);
+      var bw=el.sched&&el.sched.value==="b",f=bw?0.5:1;
+      if($("tot-label"))$("tot-label").textContent=bw?"Estimated payment every two weeks":"Estimated monthly payment";
+      $("total").textContent=money((pi+extra)*f);$("pi").textContent=money(pi*f);$("extra").textContent=money(extra*f);$("loan").textContent=money(loan);
       var h="";
       [-1,-0.5,0.5,1].forEach(function(d){
-        var r2=Math.max(rate+d,0),p2=pmt(loan,r2,n),diff=p2-pi,cls=diff>0?"up":"down",sign=diff>0?"+":"−";
-        h+="<div><span>"+r2.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+"%</span><b>"+money(p2)+" <span class='"+cls+"'>("+sign+money(Math.abs(diff))+")</span></b></div>";
+        var r2=Math.max(rate+d,0),p2=pmt(loan,r2,n),diff=(p2-pi)*f,cls=diff>0?"up":"down",sign=diff>0?"+":"−";
+        h+="<div><span>"+r2.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+"%</span><b>"+money(p2*f)+" <span class='"+cls+"'>("+sign+money(Math.abs(diff))+")</span></b></div>";
       });
       $("whatif").innerHTML=h;
+      var bn=$("bw-note");
+      if(bn){
+        if(bw&&loan>0&&pi>0){
+          var a=amort(loan,rate,pi,0),b=amort(loan,rate,pi,pi/12);
+          bn.hidden=false;
+          bn.textContent="Paying half of the monthly payment every two weeks makes 26 half-payments a year, which equals 13 full payments. On these numbers the loan would be paid off about "+dur(Math.max(a.months-b.months,0))+" sooner and save about "+money(Math.max(a.interest-b.interest,0))+" in interest, compared with monthly payments. The price shown is principal and interest, taxes and insurance split in half."+BWNOTE;
+        }else bn.hidden=true;
+      }
     };
     try{
       var q=new URLSearchParams(location.search),qr=parseFloat(q.get("rate")),qt=q.get("term");
       if(isFinite(qr)&&qr>0&&qr<30)el.rate.value=qr.toFixed(2);
       if(qt==="15"||qt==="20"||qt==="30")el.term.value=qt;
     }catch(e){}
-    ids.forEach(function(i){el[i].addEventListener("input",calc);el[i].addEventListener("change",calc)});
+    ids.forEach(function(i){if(el[i]){el[i].addEventListener("input",calc);el[i].addEventListener("change",calc)}});
     calc();
   }
 
   /* Payoff and amortization */
   if($("p-loan")){
-    var pi_=["p-loan","p-rate","p-term","p-extra","p-lump","p-view"],pe={};
+    var pi_=["p-loan","p-rate","p-term","p-extra","p-lump","p-view","p-sched"],pe={};
     pi_.forEach(function(i){pe[i]=$(i)});
     var schedule=function(L,rate,base,extra,lump){
       var r=rate/100/12,bal=Math.max(L-lump,0),rows=[],tot=0,m=0;
@@ -67,10 +83,12 @@
     };
     var payoff=function(){
       var L=num(pe["p-loan"]),rate=num(pe["p-rate"]),n=(parseInt(pe["p-term"].value,10)||30)*12,base=pmt(L,rate,n);
-      var std=schedule(L,rate,base,0,0),acc=schedule(L,rate,base,num(pe["p-extra"]),num(pe["p-lump"]));
+      var std=schedule(L,rate,base,0,0),bwx=pe["p-sched"]&&pe["p-sched"].value==="b"?base/12:0,acc=schedule(L,rate,base,num(pe["p-extra"])+bwx,num(pe["p-lump"]));
       $("s-pay").textContent=money(base);$("s-time").textContent=dur(acc.months);
       $("s-int").textContent=money(Math.max(std.interest-acc.interest,0));$("s-saved").textContent=dur(Math.max(std.months-acc.months,0));
       drawChart(L,std,acc);
+      var bnp=$("p-bwnote");
+      if(bnp){if(bwx>0&&L>0){bnp.hidden=false;bnp.textContent="Biweekly is counted as half your payment every two weeks, which adds one extra full payment a year ("+money(bwx)+" a month on average) on top of any extra amount above."+BWNOTE}else bnp.hidden=true}
       var view=pe["p-view"].value,h="";
       $("th-first").textContent=view==="y"?"Year":"Month";
       if(view==="m"){
@@ -84,7 +102,7 @@
       }
       $("tbody").innerHTML=h||"<tr><td colspan='4'>Enter a loan amount to see a schedule.</td></tr>";
     };
-    pi_.forEach(function(i){pe[i].addEventListener("input",payoff);pe[i].addEventListener("change",payoff)});
+    pi_.forEach(function(i){if(pe[i]){pe[i].addEventListener("input",payoff);pe[i].addEventListener("change",payoff)}});
     payoff();
   }
 
