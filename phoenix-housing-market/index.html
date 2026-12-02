@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=e459d36d">
+<link rel="stylesheet" href="/assets/site.css?v=5983a3dc">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Phoenix housing market: prices, inventory, buyers, rates", "url": "https://valleyratewatch.com/phoenix-housing-market/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://valleyratewatch.com/"}, {"@type": "ListItem", "position": 2, "name": "Phoenix housing market", "item": "https://valleyratewatch.com/phoenix-housing-market/"}]}</script>
 </head>
@@ -83,6 +83,12 @@
       <div class="mkbox"><h3>Biggest gains</h3><div id="hot"></div></div>
       <div class="mkbox"><h3>Biggest declines</h3><div id="slow"></div></div>
     </div>
+    <h3>Find your city or town</h3>
+    <p class="mkcap">The same Zillow data for every Valley community in the source. Search, sort, or scroll the list.</p>
+    <input id="area-q" class="areaq" type="search" placeholder="Search your city or town" aria-label="Search your city or town" autocomplete="off">
+    <div class="seg" id="area-sort" role="group" aria-label="Sort areas"><button type="button" data-s="az" aria-pressed="true">A to Z</button><button type="button" data-s="up" aria-pressed="false">Biggest gain</button><button type="button" data-s="down" aria-pressed="false">Biggest decline</button><button type="button" data-s="val" aria-pressed="false">Highest value</button></div>
+    <div class="areabox" id="areabox" tabindex="0" role="region" aria-label="All areas, scrollable list"><table class="numtbl"><thead><tr><th>Area</th><th>Typical home value</th><th>One-year change</th></tr></thead><tbody id="area-body"></tbody></table></div>
+    <p class="srcline" id="area-count"></p>
     <p class="srcline">Source: <a class="link" href="https://stacker.com/stories/arizona/phoenix/cities-fastest-growing-home-prices-phoenix-metro-area-0" rel="noopener">Stacker, using Zillow data</a>.</p>
     <h3>Larger cities, single-family, year to date</h3>
     <div class="tablewrap"><table class="numtbl"><thead><tr><th>City</th><th>Median price</th><th>Change</th><th>Days on market</th></tr></thead><tbody id="city-ytd"></tbody></table></div>
@@ -110,6 +116,6 @@
 </div>
 <script src="/assets/rates.js"></script>
 <script src="/assets/market.js"></script>
-<script src="/assets/site.js?v=b1367a60"></script>
+<script src="/assets/site.js?v=962702db"></script>
 </body>
 </html>
