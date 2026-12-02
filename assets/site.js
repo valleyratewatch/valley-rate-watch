@@ -139,6 +139,10 @@
   }
 
   /* Rate strip on every page (numbers live in /assets/rates.js) */
+  if($("ra-30")&&typeof RATES!=="undefined"){
+    var l3=RATES.y30.series[RATES.y30.series.length-1][1],l1=RATES.y15.series[RATES.y15.series.length-1][1];
+    $("ra-30").textContent=l3.toFixed(2)+"%";$("ra-15").textContent=l1.toFixed(2)+"%";$("ra-asof").textContent=RATES.y30.asof;
+  }
   if($("ratestrip")&&typeof RATES!=="undefined"){
     var sh="",sn={y30:"30-yr",y15:"15-yr",fha30:"FHA 30",va30:"VA 30"};
     ["y30","y15","fha30","va30"].forEach(function(k){
