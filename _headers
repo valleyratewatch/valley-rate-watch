@@ -1,2 +1,16 @@
-/assets/*
+/assets/site.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/site.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/rates.js
   Cache-Control: public, max-age=0, must-revalidate
+/assets/market.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/tools.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/*.png
+  Cache-Control: public, max-age=2592000
+/assets/*.webp
+  Cache-Control: public, max-age=2592000
+/assets/*.svg
+  Cache-Control: public, max-age=2592000

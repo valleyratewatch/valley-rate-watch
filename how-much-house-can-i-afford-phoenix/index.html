@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Home Affordability Calculator for Phoenix | Valley Rate Watch</title>
+<title>How Much House Can I Afford in Phoenix? | Valley Rate Watch</title>
 <meta name="description" content="Estimate how much house you can afford in Phoenix from your income, debts, down payment, and rate, with a plain-English look at what the estimate leaves out.">
 <link rel="canonical" href="https://valleyratewatch.com/how-much-house-can-i-afford-phoenix/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Valley Rate Watch">
-<meta property="og:title" content="Home Affordability Calculator for Phoenix | Valley Rate Watch">
+<meta property="og:title" content="How Much House Can I Afford in Phoenix? | Valley Rate Watch">
 <meta property="og:description" content="Estimate how much house you can afford in Phoenix from your income, debts, down payment, and rate, with a plain-English look at what the estimate leaves out.">
 <meta property="og:url" content="https://valleyratewatch.com/how-much-house-can-i-afford-phoenix/">
 <meta property="og:image" content="https://valleyratewatch.com/assets/og.png">
@@ -20,12 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5983a3dc">
+<link rel="stylesheet" href="/assets/site.css?v=a422c10d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home affordability calculator", "url": "https://valleyratewatch.com/how-much-house-can-i-afford-phoenix/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://valleyratewatch.com/"}, {"@type": "ListItem", "position": 2, "name": "Home affordability", "item": "https://valleyratewatch.com/how-much-house-can-i-afford-phoenix/"}]}</script>
 </head>
 <body>
-<div class="ratestrip" id="ratestrip"></div>
+<div class="ratestrip" id="ratestrip" data-prerender><div class="in"><span class="rs">30-yr <b>7.21%</b> <small class="down">▼ 0.07</small></span><span class="rs">15-yr <b>6.54%</b> <small class="down">▼ 0.12</small></span><span class="rs">FHA 30 <b>6.99%</b> <small class="up">▲ 0.04</small></span><span class="rs">VA 30 <b>7.01%</b> <small class="up">▲ 0.05</small></span><small>Freddie Mac and Mortgage News Daily averages</small><a href="/phoenix-mortgage-rates/">Details</a></div></div>
 <div class="wrap">
   <header>
     <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
@@ -40,7 +40,7 @@
     <div style="max-width:34rem">
       <div class="calc" id="afford">
         <h2>Home affordability estimate</h2>
-        <div class="out" aria-live="polite"><small>Estimated price range ceiling</small><strong id="a-price">$0</strong></div>
+        <div class="out" aria-live="polite"><small>Estimated price range ceiling</small><strong id="a-price" data-prerender>$445,527</strong></div>
         <div class="fields">
           <div><label for="a-income">Household income per year ($)</label><input id="a-income" type="number" inputmode="decimal" value="120000" min="0"></div>
           <div><label for="a-debts">Monthly debts ($)</label><input id="a-debts" type="number" inputmode="decimal" value="500" min="0"></div>
@@ -48,14 +48,15 @@
           <div><label for="a-rate">Interest rate (%)</label><input id="a-rate" type="number" inputmode="decimal" value="6.5" step="0.125" min="0"></div>
           <div><label for="a-term">Loan term</label><select id="a-term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
           <div><label for="a-tax">Taxes, insurance, HOA ($/month)</label><input id="a-tax" type="number" inputmode="decimal" value="600" min="0"></div>
+          <div><label for="a-pmi">Mortgage insurance (% of loan per year)</label><input id="a-pmi" type="number" inputmode="decimal" value="0" step="0.05" min="0" max="3"></div>
           <div style="grid-column:1/-1"><label for="a-dti">Share of income allowed for housing plus debts</label><select id="a-dti"><option value="36">36% (more cushion)</option><option value="43">43%</option><option value="45">45% (less cushion)</option></select></div>
         </div>
         <div class="split">
-          <div><span>Monthly housing budget</span><b id="a-house">$0</b></div>
-          <div><span>Principal and interest</span><b id="a-pi">$0</b></div>
-          <div><span>Loan amount</span><b id="a-loan">$0</b></div>
+          <div><span>Monthly housing budget</span><b id="a-house" data-prerender>$3,100</b></div>
+          <div><span>Principal and interest</span><b id="a-pi" data-prerender>$2,500</b></div>
+          <div><span>Loan amount</span><b id="a-loan" data-prerender>$395,527</b></div>
         </div>
-        <div class="whatif"><h3>At other rates</h3><div id="a-whatif"></div></div>
+        <div class="whatif"><h3>At other rates</h3><div id="a-whatif" data-prerender><div><span>5.5%</span><b>$490,304 <span class="down">(+$44,777)</span></b></div><div><span>6%</span><b>$466,979 <span class="down">(+$21,452)</span></b></div><div><span>7%</span><b>$425,769 <span class="up">(−$19,758)</span></b></div><div><span>7.5%</span><b>$407,544 <span class="up">(−$37,983)</span></b></div></div></div>
         <p class="note">Starting numbers are examples. Enter your own. Lenders also review credit, assets, income type, and the loan program, so their limits can be different.</p>
       </div>
     </div>
@@ -78,14 +79,14 @@
     <div class="nl"></div>
   </main>
   <footer>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/sources/">Sources</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/sources/">Sources</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/for-agents-and-loan-officers-phoenix/">For agents and LOs</a><a href="/fha-loan-limit-maricopa-county/">Loan limits</a></nav>
     <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
     <p>Rates come from Freddie Mac’s weekly survey. Other figures cite their source on the page. Valley Rate Watch does not make loans or quote rates.</p>
     <p>Contact: hello@valleyratewatch.com</p>
     <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
   </footer>
 </div>
-<script src="/assets/rates.js"></script>
-<script src="/assets/site.js?v=962702db"></script>
+<script defer src="/assets/rates.js"></script>
+<script defer src="/assets/site.js?v=10bfbb50"></script>
 </body>
 </html>

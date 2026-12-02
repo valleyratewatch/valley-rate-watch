@@ -9,10 +9,13 @@
   function sdl(s,l){var p=s.split("-"),m=MON[parseInt(p[1],10)-1];return l?m+" ’"+p[0].slice(2):m+" "+parseInt(p[2],10)}
   /* Time-range buttons above a chart: defs=[{k,t}], def=default key, draw(k) renders */
   function rangeBar(id,defs,def,draw){
-    var host=$(id),bar=document.createElement("div");
-    bar.className="seg rng";bar.setAttribute("role","group");bar.setAttribute("aria-label","Chart time range");
-    defs.forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=d.t;b.setAttribute("data-k",d.k);b.setAttribute("aria-pressed",d.k===def?"true":"false");bar.appendChild(b)});
-    host.parentNode.insertBefore(bar,host);
+    var host=$(id),pv=host.previousElementSibling,bar=(pv&&pv.getAttribute&&pv.getAttribute("data-for")===id)?pv:null;
+    if(!bar){
+      bar=document.createElement("div");
+      bar.className="seg rng";bar.setAttribute("data-for",id);bar.setAttribute("role","group");bar.setAttribute("aria-label","Chart time range");
+      defs.forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=d.t;b.setAttribute("data-k",d.k);b.setAttribute("aria-pressed",d.k===def?"true":"false");bar.appendChild(b)});
+      host.parentNode.insertBefore(bar,host);
+    }
     bar.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call(bar.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});draw(b.getAttribute("data-k"))});
     draw(def);
   }
@@ -42,11 +45,11 @@
 
   /* Payment calculator */
   if($("price")){
-    var ids=["price","down","rate","term","tax","ins","sched"],el={};
+    var ids=["price","down","rate","term","tax","ins","hoa","pmi","sched"],el={};
     ids.forEach(function(i){el[i]=$(i)});
     calc=function(){
       var price=num(el.price),down=Math.min(num(el.down),100),rate=num(el.rate),years=parseInt(el.term.value,10)||30;
-      var loan=price*(1-down/100),n=years*12,pi=pmt(loan,rate,n),extra=num(el.tax)+num(el.ins);
+      var loan=price*(1-down/100),n=years*12,pi=pmt(loan,rate,n),extra=num(el.tax)+num(el.ins)+(el.hoa?num(el.hoa):0)+(el.pmi?loan*Math.min(num(el.pmi),5)/100/12:0);
       var bw=el.sched&&el.sched.value==="b",f=bw?0.5:1;
       if($("tot-label"))$("tot-label").textContent=bw?"Estimated payment every two weeks":"Estimated monthly payment";
       $("total").textContent=money((pi+extra)*f);$("pi").textContent=money(pi*f);$("extra").textContent=money(extra*f);$("loan").textContent=money(loan);
@@ -283,13 +286,14 @@
 
   /* Home affordability */
   if($("a-income")){
-    var af=["a-income","a-debts","a-down","a-rate","a-term","a-tax","a-dti"],ae={};
+    var af=["a-income","a-debts","a-down","a-rate","a-term","a-tax","a-pmi","a-dti"],ae={};
     af.forEach(function(i){ae[i]=$(i)});
     var afford=function(){
-      var inc=num(ae["a-income"])/12,dti=parseFloat(ae["a-dti"].value)/100,debts=num(ae["a-debts"]),down=num(ae["a-down"]),rate=num(ae["a-rate"]),n=(parseInt(ae["a-term"].value,10)||30)*12,tx=num(ae["a-tax"]);
+      var inc=num(ae["a-income"])/12,dti=parseFloat(ae["a-dti"].value)/100,debts=num(ae["a-debts"]),down=num(ae["a-down"]),rate=num(ae["a-rate"]),n=(parseInt(ae["a-term"].value,10)||30)*12,tx=num(ae["a-tax"]),pm=ae["a-pmi"]?Math.min(num(ae["a-pmi"]),5)/100/12:0;
       function solve(rt){
-        var budget=Math.max(inc*dti-debts,0),pi=Math.max(budget-tx,0),r=rt/100/12;
-        var loan=r===0?pi*n:pi*(1-Math.pow(1+r,-n))/r;
+        var budget=Math.max(inc*dti-debts,0),avail=Math.max(budget-tx,0),r=rt/100/12;
+        var k=r===0?1/n:r/(1-Math.pow(1+r,-n));
+        var loan=avail/(k+pm),pi=loan*k;
         return {budget:budget,pi:pi,loan:loan,price:loan+down};
       }
       var m=solve(rate);
