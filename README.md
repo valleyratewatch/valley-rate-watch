@@ -11,3 +11,11 @@ Pages (each is a folder with its own `index.html`):
 - `sitemap.xml`, `robots.txt`, `404.html`
 
 The site is published by Cloudflare Pages from the `main` branch.
+
+## Pre-rendering (important after data updates)
+
+Rates, market tables, charts and calculator results are drawn by JavaScript, then copied into the HTML so search engines and AI crawlers can read the real numbers. After editing `assets/rates.js` or `assets/market.js`, run:
+
+    node scripts/prerender.js
+
+and commit the changed HTML. Needs Node 18+ and Playwright with Chromium. A second run changes nothing.

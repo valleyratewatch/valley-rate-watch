@@ -20,12 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5983a3dc">
+<link rel="stylesheet" href="/assets/site.css?v=a422c10d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Phoenix rental cash flow calculator | Valley Rate Watch", "url": "https://valleyratewatch.com/rental-property-cash-flow-calculator-phoenix/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://valleyratewatch.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://valleyratewatch.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Rental cash flow", "item": "https://valleyratewatch.com/rental-property-cash-flow-calculator-phoenix/"}]}</script>
 </head>
 <body>
-<div class="ratestrip" id="ratestrip"></div>
+<div class="ratestrip" id="ratestrip" data-prerender><div class="in"><span class="rs">30-yr <b>7.21%</b> <small class="down">▼ 0.07</small></span><span class="rs">15-yr <b>6.54%</b> <small class="down">▼ 0.12</small></span><span class="rs">FHA 30 <b>6.99%</b> <small class="up">▲ 0.04</small></span><span class="rs">VA 30 <b>7.01%</b> <small class="up">▲ 0.05</small></span><small>Freddie Mac and Mortgage News Daily averages</small><a href="/phoenix-mortgage-rates/">Details</a></div></div>
 <div class="wrap">
   <header>
     <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
@@ -47,14 +47,14 @@
       </div>
       <div>
         <div class="stats" aria-live="polite">
-          <div class="stat hi"><small>Monthly cash flow</small><b id="r-cf">$0</b></div>
-          <div class="stat"><small>Cash flow per year</small><b id="r-cfy">$0</b></div>
-          <div class="stat"><small>Cap rate</small><b id="r-cap">0%</b></div>
-          <div class="stat"><small>Cash-on-cash return</small><b id="r-coc">0%</b></div>
-          <div class="stat"><small>Debt coverage (DSCR)</small><b id="r-dscr">0</b></div>
-          <div class="stat"><small>Net operating income / year</small><b id="r-noi">$0</b></div>
+          <div class="stat hi"><small>Monthly cash flow</small><b id="r-cf" data-prerender>+$108</b></div>
+          <div class="stat"><small>Cash flow per year</small><b id="r-cfy" data-prerender>+$1,297</b></div>
+          <div class="stat"><small>Cap rate</small><b id="r-cap" data-prerender>6.5%</b></div>
+          <div class="stat"><small>Cash-on-cash return</small><b id="r-coc" data-prerender>1.3%</b></div>
+          <div class="stat"><small>Debt coverage (DSCR)</small><b id="r-dscr" data-prerender>1.06</b></div>
+          <div class="stat"><small>Net operating income / year</small><b id="r-noi" data-prerender>$22,700</b></div>
         </div>
-        <div class="tablewrap"><table class="numtbl"><thead><tr><th>Per month</th><th>Amount</th></tr></thead><tbody id="r-body"></tbody></table></div>
+        <div class="tablewrap"><table class="numtbl"><thead><tr><th>Per month</th><th>Amount</th></tr></thead><tbody id="r-body" data-prerender><tr><td>Rent</td><td>$2,500</td></tr><tr><td>Vacancy</td><td>−$125</td></tr><tr><td>Property tax</td><td>−$167</td></tr><tr><td>Insurance</td><td>−$117</td></tr><tr><td>HOA</td><td>−$0</td></tr><tr><td>Maintenance</td><td>−$200</td></tr><tr><td>Management</td><td>−$0</td></tr><tr><td>Loan payment (principal and interest)</td><td>−$1,784</td></tr><tr><td><b>Monthly cash flow</b></td><td><b>+$108</b></td></tr></tbody></table></div>
         <div class="nl" data-hook="investor"></div>
       </div>
     </div>
@@ -72,16 +72,16 @@
     </div>
   </main>
   <footer>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/sources/">Sources</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/sources/">Sources</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/for-agents-and-loan-officers-phoenix/">For agents and LOs</a><a href="/fha-loan-limit-maricopa-county/">Loan limits</a></nav>
     <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
     <p>Rates come from Freddie Mac’s weekly survey. Other figures cite their source on the page. Valley Rate Watch does not make loans or quote rates.</p>
     <p>Contact: hello@valleyratewatch.com</p>
     <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
   </footer>
 </div>
-<script src="/assets/rates.js"></script>
-<script src="/assets/market.js"></script>
-<script src="/assets/tools.js?v=318b61f4"></script>
-<script src="/assets/site.js?v=962702db"></script>
+<script defer src="/assets/rates.js"></script>
+<script defer src="/assets/market.js"></script>
+<script defer src="/assets/tools.js?v=318b61f4"></script>
+<script defer src="/assets/site.js?v=10bfbb50"></script>
 </body>
 </html>

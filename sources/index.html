@@ -20,12 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5983a3dc">
+<link rel="stylesheet" href="/assets/site.css?v=a422c10d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sources and data used on Valley Rate Watch", "url": "https://valleyratewatch.com/sources/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://valleyratewatch.com/"}, {"@type": "ListItem", "position": 2, "name": "Sources", "item": "https://valleyratewatch.com/sources/"}]}</script>
 </head>
 <body>
-<div class="ratestrip" id="ratestrip"></div>
+<div class="ratestrip" id="ratestrip" data-prerender><div class="in"><span class="rs">30-yr <b>7.21%</b> <small class="down">▼ 0.07</small></span><span class="rs">15-yr <b>6.54%</b> <small class="down">▼ 0.12</small></span><span class="rs">FHA 30 <b>6.99%</b> <small class="up">▲ 0.04</small></span><span class="rs">VA 30 <b>7.01%</b> <small class="up">▲ 0.05</small></span><small>Freddie Mac and Mortgage News Daily averages</small><a href="/phoenix-mortgage-rates/">Details</a></div></div>
 <div class="wrap">
   <header>
     <a class="logo" href="/"><span class="dot" aria-hidden="true"></span>Valley Rate Watch</a>
@@ -42,6 +42,21 @@
       <h2>Loan limits pages</h2><p>The FHA and conforming loan limit pages for Maricopa County.</p><div class="tablewrap"><table class="numtbl srctbl"><thead><tr><th>Source</th><th>Used for</th><th>Updated</th></tr></thead><tbody><tr><td><a class="link" href="https://www.hud.gov/news/hud-no-25-145" rel="noopener">HUD: 2026 FHA loan limits announcement</a></td><td>FHA national floor ($541,287) and ceiling ($1,249,125)</td><td>Yearly (January)</td></tr><tr><td><a class="link" href="https://entp.hud.gov/idapp/html/hicostlook.cfm" rel="noopener">HUD: FHA mortgage limits lookup</a></td><td>County FHA limit (Maricopa $557,750); confirm here</td><td>Yearly (January)</td></tr><tr><td><a class="link" href="https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026" rel="noopener">FHFA: 2026 conforming loan limit values</a></td><td>National baseline ($832,750) and the yearly increase</td><td>Yearly</td></tr><tr><td><a class="link" href="https://www.fhfa.gov/data/conforming-loan-limit" rel="noopener">FHFA: conforming loan limit lookup</a></td><td>County conforming limit; confirm here</td><td>Yearly</td></tr></tbody></table></div>
       <h2>Calculators</h2>
       <p>The calculators use standard mortgage math (the fixed-rate payment and amortization formulas) and the numbers you type in. They use no outside data except the rate you choose to load from the rate board. Results are estimates, not quotes. Two pages use outside figures: <a class="link" href="/should-i-wait-for-mortgage-rates-phoenix/">Buy now or wait?</a> uses the Freddie Mac rate and the Realtor.com median listing price (via FRED) for its then-and-now table, and the <a class="link" href="/for-agents-and-loan-officers-phoenix/">agent blurb</a> uses Freddie Mac and Phoenix REALTORS figures. The seller and rental calculators start with example numbers you replace with your own.</p>
+      <h2>Methodology</h2>
+      <ul>
+        <li><strong>Mortgage rates.</strong> The 30-year and 15-year figures are Freddie Mac’s national weekly averages, copied as published each Thursday. FHA and VA figures come from the Mortgage News Daily index, a different source, so they are not directly comparable. These are national averages, not quotes for any one borrower or for Phoenix specifically.</li>
+        <li><strong>Phoenix market data.</strong> Charts and tables use the metro-area series and monthly reports named in the tables above. Each figure is compared only with the same source’s year-ago value, because the sources count different homes and time periods.</li>
+        <li><strong>Calculators.</strong> Payment, payoff, affordability and the other tools use the standard fixed-rate loan formula. Property tax, insurance, HOA dues and mortgage insurance are the amounts you enter. Mortgage insurance is an annual percentage of the loan divided by 12. Biweekly results assume half the monthly payment every two weeks, which is 26 half-payments a year.</li>
+        <li><strong>Rounding.</strong> Dollar figures are rounded to the nearest dollar and percentages to one or two decimals, so totals can differ by a dollar.</li>
+      </ul>
+      <h2>Update schedule</h2>
+      <p>Rates are refreshed weekly after Freddie Mac publishes. Market figures are refreshed monthly after new reports come out. Guides and loan limits are rechecked yearly or when a program changes. Each page shows the date its data was last updated or reviewed.</p>
+      <h2>Editorial standards</h2>
+      <ul>
+        <li>Education only. No predictions of rates or prices, and no recommendation of a lender or loan product.</li>
+        <li>No paid placements. If sponsored content is ever added, it will be labeled.</li>
+        <li>Corrections are made as soon as an error is confirmed. Email hello@valleyratewatch.com.</li>
+      </ul>
       <h2>How we use sources</h2>
       <ul>
         <li>Every figure is attributed on the page where it appears, with a link to the source.</li>
@@ -53,14 +68,14 @@
     </div>
   </main>
   <footer>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/sources/">Sources</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/sources/">Sources</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/for-agents-and-loan-officers-phoenix/">For agents and LOs</a><a href="/fha-loan-limit-maricopa-county/">Loan limits</a></nav>
     <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
     <p>Rates come from Freddie Mac’s weekly survey. Other figures cite their source on the page. Valley Rate Watch does not make loans or quote rates.</p>
     <p>Contact: hello@valleyratewatch.com</p>
     <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
   </footer>
 </div>
-<script src="/assets/rates.js"></script>
-<script src="/assets/site.js?v=962702db"></script>
+<script defer src="/assets/rates.js"></script>
+<script defer src="/assets/site.js?v=10bfbb50"></script>
 </body>
 </html>
