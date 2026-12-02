@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=f56f7d78">
+<link rel="stylesheet" href="/assets/site.css?v=e459d36d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://valleyratewatch.com/"}, {"@type": "ListItem", "position": 2, "name": "Rates", "item": "https://valleyratewatch.com/phoenix-mortgage-rates/"}]}</script>
 </head>
 <body>
@@ -39,6 +39,13 @@
     <div class="board-wrap">
         <div class="board" id="board" aria-label="Freddie Mac weekly mortgage rate averages"></div>
         <p class="board-src">Weekly national averages from the <a href="https://www.freddiemac.com/pmms" rel="noopener">Freddie Mac Primary Mortgage Market Survey</a>, updated Thursdays. FHA and VA figures are the daily index from <a href="https://www.mortgagenewsdaily.com/mortgage-rates" rel="noopener">Mortgage News Daily</a>, a different source, checked weekly. These are national averages, not quotes for your loan.</p>
+    </div>
+    <div class="prose">
+      <h2>Rate history</h2>
+      <p class="mkcap" id="rh-cap"></p>
+      <div class="seg" id="rh-type" role="group" aria-label="Loan term"><button type="button" data-t="1" aria-pressed="true">30-year fixed</button><button type="button" data-t="2" aria-pressed="false">15-year fixed</button></div>
+      <div class="chart" id="ch-hist"></div>
+      <p class="srcline">Weekly national averages. Source: <a class="link" href="https://www.freddiemac.com/pmms" rel="noopener">Freddie Mac Primary Mortgage Market Survey</a>. History is for context, not a prediction.</p>
     </div>
     <div class="prose">
       <h2>What these numbers are</h2>
@@ -70,6 +77,6 @@
   </footer>
 </div>
 <script src="/assets/rates.js"></script>
-<script src="/assets/site.js?v=47335b08"></script>
+<script src="/assets/site.js?v=b1367a60"></script>
 </body>
 </html>

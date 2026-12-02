@@ -5,6 +5,27 @@
   function pmt(L,rate,n){var r=rate/100/12;if(L<=0)return 0;return r===0?L/n:L*r/(1-Math.pow(1+r,-n))}
   function dur(m){var y=Math.floor(m/12),mo=m%12;return (y?y+" yr ":"")+(mo||!y?mo+" mo":"")}
   var calc=null;
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function sdl(s,l){var p=s.split("-"),m=MON[parseInt(p[1],10)-1];return l?m+" ’"+p[0].slice(2):m+" "+parseInt(p[2],10)}
+  /* Time-range buttons above a chart: defs=[{k,t}], def=default key, draw(k) renders */
+  function rangeBar(id,defs,def,draw){
+    var host=$(id),bar=document.createElement("div");
+    bar.className="seg rng";bar.setAttribute("role","group");bar.setAttribute("aria-label","Chart time range");
+    defs.forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=d.t;b.setAttribute("data-k",d.k);b.setAttribute("aria-pressed",d.k===def?"true":"false");bar.appendChild(b)});
+    host.parentNode.insertBefore(bar,host);
+    bar.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call(bar.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});draw(b.getAttribute("data-k"))});
+    draw(def);
+  }
+  var chart=function(id,labels,vals,fmt,desc,o){
+    o=o||{};var W=640,H=210,l=58,r=16,t=16,b=30,n=vals.length,mn_=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=(mx-mn_)*.12||1,lo=mn_-pad,hi=mx+pad;
+    var X=function(i){return l+i*(W-l-r)/(n-1)},Y=function(v){return t+(hi-v)/(hi-lo)*(H-t-b)};
+    var pts=vals.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)}),g="";
+    [lo+pad*.3,(lo+hi)/2,hi-pad*.3].forEach(function(v){g+="<line x1='"+l+"' x2='"+(W-r)+"' y1='"+Y(v).toFixed(1)+"' y2='"+Y(v).toFixed(1)+"' stroke='var(--line)'/><text x='"+(l-6)+"' y='"+(Y(v)+4).toFixed(1)+"' text-anchor='end'>"+fmt(v)+"</text>"});
+    var step=o.step||(n>8?6:1),xl="";
+    for(var i=0;i<n;i+=step)xl+="<text x='"+X(i).toFixed(1)+"' y='"+(H-8)+"' text-anchor='"+(i===0?"start":"middle")+"'>"+labels[i]+"</text>";
+    var last=n-1,po=o.prior!==undefined?o.prior:(n>12?12:0),prior=(po>0&&last-po>=0)?"<circle cx='"+X(last-po).toFixed(1)+"' cy='"+Y(vals[last-po]).toFixed(1)+"' r='4' fill='var(--panel)' stroke='var(--muted)' stroke-width='2'/>":"";
+    $(id).innerHTML="<svg viewBox='0 0 "+W+" "+H+"' role='img' aria-label='"+desc+"'>"+g+xl+"<polygon points='"+X(0).toFixed(1)+","+(H-b)+" "+pts.join(" ")+" "+X(last).toFixed(1)+","+(H-b)+"' fill='var(--accent)' opacity='.1'/><polyline points='"+pts.join(" ")+"' fill='none' stroke='var(--accent)' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/>"+prior+"<circle cx='"+X(last).toFixed(1)+"' cy='"+Y(vals[last]).toFixed(1)+"' r='5' fill='var(--sun)' stroke='var(--accent)' stroke-width='2'/></svg>";
+  };
   function amort(L,rate,base,extra){
     var r=rate/100/12,bal=L,m=0,tot=0;
     while(bal>0.005&&m<1200){var i=bal*r,pr=base-i+extra;if(pr<=0)break;if(pr>bal)pr=bal;bal-=pr;tot+=i;m++}
@@ -133,16 +154,6 @@
     var pct=function(v){return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"};
     var arrow=function(v){return v>0?"▲ ":v<0?"▼ ":""};
     var yoyOf=function(a){var n=a.length;return (a[n-1]/a[n-13]-1)*100};
-    var chart=function(id,labels,vals,fmt,desc){
-      var W=640,H=210,l=58,r=16,t=16,b=30,n=vals.length,mn_=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=(mx-mn_)*.12||1,lo=mn_-pad,hi=mx+pad;
-      var X=function(i){return l+i*(W-l-r)/(n-1)},Y=function(v){return t+(hi-v)/(hi-lo)*(H-t-b)};
-      var pts=vals.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)}),g="";
-      [lo+pad*.3,(lo+hi)/2,hi-pad*.3].forEach(function(v){g+="<line x1='"+l+"' x2='"+(W-r)+"' y1='"+Y(v).toFixed(1)+"' y2='"+Y(v).toFixed(1)+"' stroke='var(--line)'/><text x='"+(l-6)+"' y='"+(Y(v)+4).toFixed(1)+"' text-anchor='end'>"+fmt(v)+"</text>"});
-      var step=n>8?6:1,xl="";
-      for(var i=0;i<n;i+=step)xl+="<text x='"+X(i).toFixed(1)+"' y='"+(H-8)+"' text-anchor='"+(i===0?"start":"middle")+"'>"+labels[i]+"</text>";
-      var last=n-1,prior=n>12?"<circle cx='"+X(last-12).toFixed(1)+"' cy='"+Y(vals[last-12]).toFixed(1)+"' r='4' fill='var(--panel)' stroke='var(--muted)' stroke-width='2'/>":"";
-      $(id).innerHTML="<svg viewBox='0 0 "+W+" "+H+"' role='img' aria-label='"+desc+"'>"+g+xl+"<polygon points='"+X(0).toFixed(1)+","+(H-b)+" "+pts.join(" ")+" "+X(last).toFixed(1)+","+(H-b)+"' fill='var(--accent)' opacity='.1'/><polyline points='"+pts.join(" ")+"' fill='none' stroke='var(--accent)' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/>"+prior+"<circle cx='"+X(last).toFixed(1)+"' cy='"+Y(vals[last]).toFixed(1)+"' r='5' fill='var(--sun)' stroke='var(--accent)' stroke-width='2'/></svg>";
-    };
     var labs=R.months.map(mlab),last=R.months.length-1;
     var k=function(l,v,d,s){return "<div class='mk'><small>"+l+"</small><b>"+v+"</b><span>"+d+"</span><i>"+s+"</i></div>"};
     $("mk-cards").innerHTML=
@@ -153,10 +164,17 @@
       k("Listings under contract",CX.underContract.toLocaleString("en-US"),arrow(CX.underContractYoY)+pct(CX.underContractYoY)+" vs Oct. 2025","Cromford / ARMLS")+
       k("Cromford Market Index",CX.cmi[2][1].toFixed(1),"was "+CX.cmi[1][1].toFixed(1)+" a year ago","Below 100 = buyer-leaning");
     var lpN=R.listPrice.length;
-    chart("ch-price",labs,R.listPrice,function(v){return "$"+Math.round(v/1000)+"k"},"Median listing price from "+labs[0]+" to "+labs[last]+": "+money(R.listPrice[0])+" to "+money(R.listPrice[last]));
-    chart("ch-active",labs,R.active,function(v){return Math.round(v/100)/10+"k"},"Active listings from "+labs[0]+" to "+labs[last]+": "+R.active[0].toLocaleString("en-US")+" to "+R.active[last].toLocaleString("en-US"));
-    chart("ch-new",labs,R.newListings,function(v){return Math.round(v/100)/10+"k"},"New listings per month from "+labs[0]+" to "+labs[last]+": "+R.newListings[0].toLocaleString("en-US")+" to "+R.newListings[last].toLocaleString("en-US"));
-    $("t-price").innerHTML="The median listing price was <strong>"+money(R.listPrice[lpN-1])+"</strong> in "+labs[last]+", "+(yoyOf(R.listPrice)<0?"down ":"up ")+Math.abs(yoyOf(R.listPrice)).toFixed(1)+"% from "+labs[last-12]+" ("+money(R.listPrice[lpN-13])+"). The hollow dot marks the same month a year earlier.";
+    var mr=[{k:"6",t:"6 months"},{k:"12",t:"1 year"},{k:"24",t:"2 years"}];
+    var mch=function(id,arr,fmt,what,vf){
+      rangeBar(id,mr,"24",function(k){
+        var n=Math.min(parseInt(k,10)+1,arr.length),L=labs.slice(-n),V=arr.slice(-n);
+        chart(id,L,V,fmt,what+" from "+L[0]+" to "+L[n-1]+": "+vf(V[0])+" to "+vf(V[n-1]),{step:n>13?6:(n>7?3:1)});
+      });
+    };
+    mch("ch-price",R.listPrice,function(v){return "$"+Math.round(v/1000)+"k"},"Median listing price",money);
+    mch("ch-active",R.active,function(v){return Math.round(v/100)/10+"k"},"Active listings",function(v){return v.toLocaleString("en-US")});
+    mch("ch-new",R.newListings,function(v){return Math.round(v/100)/10+"k"},"New listings per month",function(v){return v.toLocaleString("en-US")});
+    $("t-price").innerHTML="The median listing price was <strong>"+money(R.listPrice[lpN-1])+"</strong> in "+labs[last]+", "+(yoyOf(R.listPrice)<0?"down ":"up ")+Math.abs(yoyOf(R.listPrice)).toFixed(1)+"% from "+labs[last-12]+" ("+money(R.listPrice[lpN-13])+"). The hollow dot (1-year and 2-year views) marks the same month a year earlier.";
     $("t-active").innerHTML="Active listings were <strong>"+R.active[last].toLocaleString("en-US")+"</strong> in "+labs[last]+", "+(yoyOf(R.active)<0?"down ":"up ")+Math.abs(yoyOf(R.active)).toFixed(1)+"% from a year earlier.";
     $("t-new").innerHTML="New listings were <strong>"+R.newListings[last].toLocaleString("en-US")+"</strong> in "+labs[last]+", "+(yoyOf(R.newListings)<0?"down ":"up ")+Math.abs(yoyOf(R.newListings)).toFixed(1)+"% from a year earlier. New listings are seasonal, so compare with the same month last year.";
     /* demand */
@@ -166,7 +184,14 @@
     $("t-demand").innerHTML="Listings under contract were <strong>"+CX.underContract.toLocaleString("en-US")+"</strong> ("+pct(CX.underContractYoY)+" from a year ago) and closed sales were <strong>"+CX.closed.toLocaleString("en-US")+"</strong> ("+pct(CX.closedYoY)+"). Phoenix REALTORS reports its affordability index at <strong>"+PR.afford+"</strong>, down from "+PR.affordPrev+", and homes sold at about "+PR.listPct+"% of list price. Median time to get a home under contract was "+CX.daysToContract+" days, versus "+CX.daysToContractPrev+" a year earlier.";
     /* mortgage rates */
     var y=RATES.y30,ys=y.series;
-    chart("ch-rate",ys.map(function(p){return p[0]}),ys.map(function(p){return p[1]}),function(v){return v.toFixed(2)+"%"},"Freddie Mac 30-year fixed average, last "+ys.length+" weeks: "+ys[0][1].toFixed(2)+"% to "+ys[ys.length-1][1].toFixed(2)+"%");
+    var RR=[{k:"1m",t:"1 month",n:5},{k:"3m",t:"3 months",n:13},{k:"1y",t:"1 year",n:53},{k:"2y",t:"2 years",n:105}];
+    if(RATES.hist){
+      rangeBar("ch-rate",RR,"1m",function(k){
+        var d=RR.filter(function(x){return x.k===k})[0],n=Math.min(d.n,RATES.hist.length),rows=RATES.hist.slice(-n);
+        var L=rows.map(function(r){return sdl(r[0],n>13)}),V=rows.map(function(r){return r[1]});
+        chart("ch-rate",L,V,function(v){return v.toFixed(2)+"%"},"Freddie Mac 30-year fixed average, past "+d.t+": "+V[0].toFixed(2)+"% to "+V[n-1].toFixed(2)+"%",{prior:n>52?52:0,step:Math.max(1,Math.ceil(n/6))});
+      });
+    }else{    chart("ch-rate",ys.map(function(p){return p[0]}),ys.map(function(p){return p[1]}),function(v){return v.toFixed(2)+"%"},"Freddie Mac 30-year fixed average, last "+ys.length+" weeks: "+ys[0][1].toFixed(2)+"% to "+ys[ys.length-1][1].toFixed(2)+"%");}
     var lb="",lt=[["y30","30-yr fixed"],["y15","15-yr fixed"],["fha30","30-yr FHA"],["va30","30-yr VA"]],lmax=0;
     lt.forEach(function(t){var d=RATES[t[0]];if(d)lmax=Math.max(lmax,d.series[d.series.length-1][1])});
     lt.forEach(function(t){var d=RATES[t[0]];if(!d)return;var v=d.series[d.series.length-1][1];lb+="<div class='hb'><span>"+t[1]+"</span><div class='bar'><i style='width:"+(v/lmax*100).toFixed(1)+"%'></i></div><b>"+v.toFixed(2)+"%</b></div>"});
@@ -199,6 +224,22 @@
     $("city-ytd").innerHTML=MARKET.cityYTD.map(function(c){return "<tr><td>"+c.n+"</td><td>"+money(c.median)+"</td><td>"+pct(c.chg)+"</td><td>"+c.dom+" (was "+c.domPrev+")</td></tr>"}).join("");
     $("city-oct").innerHTML=MARKET.cities.map(function(c){return "<tr><td>"+c.n+"</td><td>"+c.closed.toLocaleString("en-US")+"</td><td>"+money(c.median)+"</td><td>"+c.pct+"%</td><td>"+c.dom+"</td></tr>"}).join("");
     $("mk-upd").textContent=MARKET.updated;$("mk-per").textContent=MARKET.period;
+  }
+
+  /* Rate history chart on the rates page (weekly Freddie Mac history in /assets/rates.js) */
+  if($("ch-hist")&&typeof RATES!=="undefined"&&RATES.hist){
+    var HS=RATES.hist,ty=1,rk="1m",RD=[{k:"1m",t:"1 month",n:5},{k:"3m",t:"3 months",n:13},{k:"1y",t:"1 year",n:53},{k:"2y",t:"2 years",n:105}];
+    var drawH=function(){
+      var d=RD.filter(function(x){return x.k===rk})[0],n=Math.min(d.n,HS.length),rows=HS.slice(-n),lg=n>13;
+      var L=rows.map(function(r){return sdl(r[0],lg)}),V=rows.map(function(r){return r[ty]}),nm=ty===1?"30-year":"15-year",df=V[n-1]-V[0];
+      chart("ch-hist",L,V,function(v){return v.toFixed(2)+"%"},"Freddie Mac "+nm+" fixed average, past "+d.t+": "+V[0].toFixed(2)+"% to "+V[n-1].toFixed(2)+"%",{prior:n>52?52:0,step:Math.max(1,Math.ceil(n/6))});
+      $("rh-cap").innerHTML="The "+nm+" fixed average went from <strong>"+V[0].toFixed(2)+"%</strong> ("+rows[0][0].replace(/-/g,"/").replace(/^(\d+)\/(\d+)\/(\d+)$/,"$2/$3/$1")+") to <strong>"+V[n-1].toFixed(2)+"%</strong> ("+rows[n-1][0].replace(/^(\d+)-(\d+)-(\d+)$/,"$2/$3/$1")+"), "+(df>0.004?"up ":df<-0.004?"down ":"unchanged, ")+(Math.abs(df)>0.004?Math.abs(df).toFixed(2)+" points":"")+"."+(n>52?" The hollow dot marks the same week a year earlier.":"");
+    };
+    rangeBar("ch-hist",RD,"1m",function(k){rk=k;drawH()});
+    $("rh-type").addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;ty=parseInt(b.getAttribute("data-t"),10);
+      Array.prototype.forEach.call($("rh-type").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});drawH();
+    });
   }
 
   /* Freddie Mac rate board (numbers live in /assets/rates.js) */
