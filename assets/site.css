@@ -290,3 +290,5 @@ nav details.dd summary{display:inline-block}
 
 .skip{position:absolute;left:-999px;top:0;background:var(--ink,#111);color:#fff;padding:.6rem 1rem;z-index:100}.skip:focus{left:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.lede.ans{max-width:62ch;font-size:1.05rem;color:var(--ink,inherit);margin-top:.9rem}
