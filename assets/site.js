@@ -220,6 +220,19 @@
     var bar=function(r){var w=Math.abs(r[2])/maxa*100;return "<div class='hb'><span>"+r[0]+"</span><div class='bar "+(r[2]<0?"neg":"")+"'><i style='width:"+w.toFixed(1)+"%'></i></div><b>"+pct(r[2])+"</b></div>"};
     $("hot").innerHTML=srt.slice(0,8).map(bar).join("");
     $("slow").innerHTML=srt.slice().reverse().slice(0,8).map(bar).join("");
+    var AR=MARKET.zillow.rows,arS="az";
+    var drawA=function(){
+      var q=($("area-q").value||"").trim().toLowerCase(),r=AR.filter(function(x){return !q||x[0].toLowerCase().indexOf(q)>-1});
+      r=r.slice().sort(arS==="az"?function(a,b){return a[0]<b[0]?-1:1}:arS==="up"?function(a,b){return b[2]-a[2]}:arS==="down"?function(a,b){return a[2]-b[2]}:function(a,b){return b[1]-a[1]});
+      $("area-body").innerHTML=r.length?r.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+money(x[1])+"</td><td>"+pct(x[2])+"</td></tr>"}).join(""):"<tr><td colspan='3'>No match. This list covers "+AR.length+" Valley communities from the Zillow data, so smaller or newer areas may be missing.</td></tr>";
+      $("area-count").textContent="Showing "+r.length+" of "+AR.length+" areas. Typical home value and one-year change, "+MARKET.zillow.period+" (Zillow data via Stacker).";
+    };
+    $("area-q").addEventListener("input",drawA);
+    $("area-sort").addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;arS=b.getAttribute("data-s");
+      Array.prototype.forEach.call($("area-sort").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});drawA();
+    });
+    drawA();
     $("zill-per").textContent=MARKET.zillow.period;
     $("city-ytd").innerHTML=MARKET.cityYTD.map(function(c){return "<tr><td>"+c.n+"</td><td>"+money(c.median)+"</td><td>"+pct(c.chg)+"</td><td>"+c.dom+" (was "+c.domPrev+")</td></tr>"}).join("");
     $("city-oct").innerHTML=MARKET.cities.map(function(c){return "<tr><td>"+c.n+"</td><td>"+c.closed.toLocaleString("en-US")+"</td><td>"+money(c.median)+"</td><td>"+c.pct+"%</td><td>"+c.dom+"</td></tr>"}).join("");
