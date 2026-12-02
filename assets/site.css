@@ -1,5 +1,5 @@
 :root{
-  --bg:#EDF2F1;--panel:#FFFFFF;--ink:#10231F;--muted:#4F645F;--line:#CFDBD8;--accent:#0E7C86;--accent-ink:#FFFFFF;--sun:#F2B632;--sun-ink:#10231F;--good:#17794F;
+  --bg:#F2F6F5;--panel:#FFFFFF;--ink:#0B1A17;--muted:#3A4E4A;--line:#B9C9C5;--accent:#0E7C86;--accent-ink:#FFFFFF;--sun:#F2B632;--sun-ink:#10231F;--good:#17794F;
   --head:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;--body:"Public Sans","Segoe UI",system-ui,sans-serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
 }
@@ -277,3 +277,7 @@ nav details.dd summary{display:inline-block}
 .chk li:before{content:"";position:absolute;left:0;top:.2rem;width:1.1rem;height:1.1rem;border:2px solid var(--accent);border-radius:.25rem}
 .stats{grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}
 .numtbl td.up{color:#C2410C}
+
+.faqh{font-size:1.45rem;margin:2.2rem 0 .3rem;scroll-margin-top:1rem}
+.faqh:first-of-type{margin-top:.5rem}
+.gfx{margin:1.5rem 0}.gfx img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}.gfx figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem}
