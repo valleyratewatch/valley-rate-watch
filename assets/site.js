@@ -164,11 +164,11 @@
     var labs=R.months.map(mlab),last=R.months.length-1;
     var k=function(l,v,d,s){return "<div class='mk'><small>"+l+"</small><b>"+v+"</b><span>"+d+"</span><i>"+s+"</i></div>"};
     $("mk-cards").innerHTML=
-      k("Median sale price",money(CX.medianPrice),arrow(CX.medianYoY)+pct(CX.medianYoY)+" vs Oct. 2025","Cromford / ARMLS")+
+      k("Median sale price",money(CX.medianPrice),arrow(CX.medianYoY)+pct(CX.medianYoY)+" (source gives no comparison period)","Cromford / ARMLS")+
       k("Active listings",CX.activeListings.toLocaleString("en-US"),arrow(CX.activeYoY)+pct(CX.activeYoY)+" vs Oct. 2025","Cromford / ARMLS")+
       k("Months of supply",PR.monthsSupply.toFixed(1),"was "+PR.monthsSupplyPrev.toFixed(1)+" a year ago","Phoenix REALTORS, single-family")+
       k("Days on market",PR.dom+" days","was "+PR.domPrev+" a year ago","Phoenix REALTORS, single-family")+
-      k("Listings under contract",CX.underContract.toLocaleString("en-US"),arrow(CX.underContractYoY)+pct(CX.underContractYoY)+" vs Oct. 2025","Cromford / ARMLS")+
+      k("Listings under contract",CX.underContract.toLocaleString("en-US"),arrow(CX.underContractYoY)+pct(CX.underContractYoY)+" (source gives no comparison period)","Cromford / ARMLS")+
       k("Cromford Market Index",CX.cmi[2][1].toFixed(1),"was "+CX.cmi[1][1].toFixed(1)+" a year ago","Below 100 = buyer-leaning");
     var lpN=R.listPrice.length;
     var mr=[{k:"6",t:"6 months"},{k:"12",t:"1 year"},{k:"24",t:"2 years"}];
@@ -188,7 +188,7 @@
     var bars="";
     CX.cmi.forEach(function(c){bars+="<div class='hb'><span>"+c[0]+"</span><div class='bar'><i style='width:"+Math.min(c[1],120)/1.2+"%'></i></div><b>"+c[1].toFixed(1)+"</b></div>"});
     $("cmi-bars").innerHTML=bars;
-    $("t-demand").innerHTML="Listings under contract were <strong>"+CX.underContract.toLocaleString("en-US")+"</strong> ("+pct(CX.underContractYoY)+" from a year ago) and closed sales were <strong>"+CX.closed.toLocaleString("en-US")+"</strong> ("+pct(CX.closedYoY)+"). Phoenix REALTORS reports its affordability index at <strong>"+PR.afford+"</strong>, down from "+PR.affordPrev+", and homes sold at about "+PR.listPct+"% of list price. Median time to get a home under contract was "+CX.daysToContract+" days, versus "+CX.daysToContractPrev+" a year earlier.";
+    $("t-demand").innerHTML="Listings under contract were <strong>"+CX.underContract.toLocaleString("en-US")+"</strong> ("+pct(CX.underContractYoY)+" in the source’s report, which does not name the comparison period) and closed sales were <strong>"+CX.closed.toLocaleString("en-US")+"</strong> ("+pct(CX.closedYoY)+"). Phoenix REALTORS reports its affordability index at <strong>"+PR.afford+"</strong>, down from "+PR.affordPrev+", and homes sold at about "+PR.listPct+"% of list price. Median time to get a home under contract was "+CX.daysToContract+" days, versus "+CX.daysToContractPrev+" a year earlier.";
     /* mortgage rates */
     var y=RATES.y30,ys=y.series;
     var RR=[{k:"1m",t:"1 month",n:5},{k:"3m",t:"3 months",n:13},{k:"1y",t:"1 year",n:53},{k:"2y",t:"2 years",n:105}];
@@ -209,7 +209,7 @@
       var a=pmt(p0*(1-dpn/100),now,360),b=pmt(p1*(1-dpn/100),ago,360),df=a-b;
       $("mp-now").textContent=money(a);$("mp-ago").textContent=money(b);
       $("mp-diff").textContent=(df>=0?"+":"−")+money(Math.abs(df))+" a month";
-      $("mp-note").textContent="Principal and interest on "+money(p0)+" at "+now.toFixed(2)+"% now, versus about "+money(p1)+" at "+ago.toFixed(2)+" a year ago (the year-ago price is backed out from the reported "+pct(CX.medianYoY)+" change), 30-year loan, "+dpn+"% down.";
+      $("mp-note").textContent="Principal and interest on "+money(p0)+" at "+now.toFixed(2)+"% now, versus about "+money(p1)+" at "+ago.toFixed(2)+" a year ago (the year-ago price is an estimate made by applying the reported "+pct(CX.medianYoY)+" change, which the source does not say is year over year, so treat this comparison as approximate), 30-year loan, "+dpn+"% down.";
       var rows="";
       [350000,400000,450000,500000,550000,600000,650000].forEach(function(p){
         var A=pmt(p*(1-dpn/100),now,360),B=pmt(p*(1-dpn/100),ago,360),D=A-B;
