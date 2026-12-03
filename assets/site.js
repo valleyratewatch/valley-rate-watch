@@ -313,6 +313,48 @@
     afford();
   }
 
+  /* Income needed to buy */
+  if($("in-price")&&typeof RATES!=="undefined"){
+    var iid=["in-price","in-down","in-rate","in-term","in-tax","in-debts","in-pmi","in-dti"],ie={};
+    iid.forEach(function(i){ie[i]=$(i)});
+    var MK=(typeof MARKET!=="undefined"&&MARKET.cmx)?MARKET:null;
+    var ys3=RATES.y30.series,curR=ys3[ys3.length-1][1],medP=MK?MK.cmx.medianPrice:parseFloat(ie["in-price"].value);
+    var needIncome=function(P,rt,downPct,years,tx,debts,pmiPct,dti){
+      var L=P*(1-Math.min(downPct,100)/100),pi=pmt(L,rt,years*12),pm=L*Math.min(pmiPct,5)/100/12,pay=pi+pm+tx;
+      return {loan:L,pi:pi,pay:pay,inc:dti>0?(pay+debts)/(dti/100)*12:0};
+    };
+    var rd=function(n){return Math.round(n/100)*100};
+    var rateTxt=function(r){return r.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+"%"};
+    /* headline: fixed example assumptions at the median price, independent of the inputs */
+    var h36=needIncome(medP,curR,10,30,600,0,0,36),h43=needIncome(medP,curR,10,30,600,0,0,43);
+    if($("in-med")){
+      $("in-med").textContent=money(medP);$("in-r").textContent=curR.toFixed(2)+"%";$("in-asof").textContent=RATES.y30.asof;
+      if(MK&&$("in-per"))$("in-per").textContent=MK.period;
+      $("in-n36").textContent=money(rd(h36.inc));$("in-n43").textContent=money(rd(h43.inc));
+    }
+    ie["in-price"].value=medP;ie["in-rate"].value=curR.toFixed(2);
+    var incCalc=function(){
+      var P=num(ie["in-price"]),dn=num(ie["in-down"]),rt=num(ie["in-rate"]),yrs=parseInt(ie["in-term"].value,10)||30,tx=num(ie["in-tax"]),db=num(ie["in-debts"]),pm=num(ie["in-pmi"]),dt=parseFloat(ie["in-dti"].value)||36;
+      var m=needIncome(P,rt,dn,yrs,tx,db,pm,dt);
+      $("in-out").textContent=money(rd(m.inc));$("in-pay").textContent=money(m.pay);$("in-pi").textContent=money(m.pi);$("in-loan").textContent=money(m.loan);
+      var w="";
+      [-1,-0.5,0.5,1].forEach(function(d){
+        var r2=Math.max(rt+d,0),x=needIncome(P,r2,dn,yrs,tx,db,pm,dt),diff=x.inc-m.inc,cls=diff>0?"up":"down",sign=diff>0?"+":"−";
+        w+="<div><span>"+rateTxt(r2)+"</span><b>"+money(rd(x.inc))+" <span class='"+cls+"'>("+sign+money(Math.abs(rd(diff)))+")</span></b></div>";
+      });
+      $("in-whatif").innerHTML=w;
+      var rows="",bars="",mx=0,list=[350000,400000,450000,500000,550000,600000,650000],data=list.map(function(p){return {p:p,a:needIncome(p,rt,dn,yrs,tx,db,pm,36),b:needIncome(p,rt,dn,yrs,tx,db,pm,43)}});
+      data.forEach(function(d){mx=Math.max(mx,d.a.inc)});
+      data.forEach(function(d){
+        rows+="<tr><td>"+money(d.p)+"</td><td>"+money(d.a.loan)+"</td><td>"+money(d.a.pay)+"</td><td><b>"+money(rd(d.a.inc))+"</b></td><td>"+money(rd(d.b.inc))+"</td></tr>";
+        bars+="<div class='hb'><span>"+money(d.p)+"</span><div class='bar'><i style='width:"+(mx?d.a.inc/mx*100:0).toFixed(1)+"%'></i></div><b>"+money(rd(d.a.inc))+"</b></div>";
+      });
+      $("in-body").innerHTML=rows;$("in-bars").innerHTML=bars;
+    };
+    iid.forEach(function(i){ie[i].addEventListener("input",incCalc);ie[i].addEventListener("change",incCalc)});
+    incCalc();
+  }
+
   /* Closing cost range */
   if($("c-loan")){
     var cc=function(){var L=num($("c-loan"));$("c-range").textContent=money(L*0.02)+" to "+money(L*0.05)};
