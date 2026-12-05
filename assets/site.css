@@ -292,3 +292,5 @@ nav details.dd summary{display:inline-block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .lede.ans{max-width:62ch;font-size:1.05rem;color:var(--ink,inherit);margin-top:.9rem}
+
+.nextsteps{margin-top:.6rem}.mkcap.bp{margin:.9rem 0 0}.archive{margin:1rem 0}.archive summary{cursor:pointer;font-weight:600}.archive .tablewrap{max-height:28rem;overflow:auto;margin-top:.6rem}

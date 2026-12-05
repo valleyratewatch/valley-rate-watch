@@ -68,6 +68,7 @@
         }else bn.hidden=true;
       }
     };
+    if(typeof RATES!=="undefined"&&el.rate){var dsr=RATES.y30.series;el.rate.value=dsr[dsr.length-1][1].toFixed(2)}
     try{
       var q=new URLSearchParams(location.search),qr=parseFloat(q.get("rate")),qt=q.get("term");
       if(isFinite(qr)&&qr>0&&qr<30)el.rate.value=qr.toFixed(2);
@@ -292,6 +293,7 @@
   if($("a-income")){
     var af=["a-income","a-debts","a-down","a-rate","a-term","a-tax","a-pmi","a-dti"],ae={};
     af.forEach(function(i){ae[i]=$(i)});
+    if(typeof RATES!=="undefined"){var dsa=RATES.y30.series;ae["a-rate"].value=dsa[dsa.length-1][1].toFixed(2)}
     var afford=function(){
       var inc=num(ae["a-income"])/12,dti=parseFloat(ae["a-dti"].value)/100,debts=num(ae["a-debts"]),down=num(ae["a-down"]),rate=num(ae["a-rate"]),n=(parseInt(ae["a-term"].value,10)||30)*12,tx=num(ae["a-tax"]),pm=ae["a-pmi"]?Math.min(num(ae["a-pmi"]),5)/100/12:0;
       function solve(rt){
@@ -311,6 +313,25 @@
     };
     af.forEach(function(i){ae[i].addEventListener("input",afford);ae[i].addEventListener("change",afford)});
     afford();
+  }
+
+  /* Payment example, buying-power note and weekly table */
+  if(typeof RATES!=="undefined"){
+    var y3=RATES.y30,y3s=y3.series,cr=y3s[y3s.length-1][1];
+    if($("pc-pay")){$("pc-r").textContent=cr.toFixed(2)+"%";$("pc-pay").textContent=money(pmt(405000,cr,360))}
+    if($("bp-note")&&y3.yearAgo){
+      var dp=pmt(405000,cr,360)-pmt(405000,y3.yearAgo,360),mo=Math.abs(Math.round(dp/1)*1);
+      $("bp-note").innerHTML="At <strong>"+cr.toFixed(2)+"%</strong> compared with <strong>"+y3.yearAgo.toFixed(2)+"%</strong> a year ago, principal and interest on a $405,000, 30-year loan is about <strong>"+money(mo)+"</strong> a month "+(dp>=0?"higher":"lower")+". An illustration of the national average, not a quote.";
+    }
+    if($("rh-table")&&RATES.hist){
+      var H=RATES.hist,MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],tr="";
+      for(var hi=H.length-1;hi>=0;hi--){
+        var dd=H[hi][0].split("-"),lab=MN[parseInt(dd[1],10)-1]+" "+parseInt(dd[2],10)+", "+dd[0];
+        var ch=hi>0?H[hi][1]-H[hi-1][1]:null,chs=ch===null?"":(Math.abs(ch)<0.005?"no change":(ch>0?"▲ ":"▼ ")+Math.abs(ch).toFixed(2));
+        tr+="<tr><td>"+lab+"</td><td>"+H[hi][1].toFixed(2)+"%</td><td>"+H[hi][2].toFixed(2)+"%</td><td>"+chs+"</td></tr>";
+      }
+      $("rh-table").innerHTML=tr;
+    }
   }
 
   /* Income needed to buy */
