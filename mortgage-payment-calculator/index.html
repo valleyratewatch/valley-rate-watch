@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=84109643">
+<link rel="stylesheet" href="/assets/site.css?v=ed836be5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage payment calculator", "url": "https://valleyratewatch.com/mortgage-payment-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is included in a monthly mortgage payment?", "acceptedAnswer": {"@type": "Answer", "text": "Principal and interest are the loan payment itself. Many payments also include property tax and homeowners insurance, and some include mortgage insurance and HOA dues. The calculator shows principal and interest separately from taxes, insurance and HOA."}}, {"@type": "Question", "name": "Why is my real payment higher than the calculator shows?", "acceptedAnswer": {"@type": "Answer", "text": "Common reasons are mortgage insurance, a higher tax or insurance bill than you entered, HOA dues, and changes to the escrow amount over time. Enter your own tax, insurance and HOA figures to get closer."}}, {"@type": "Question", "name": "How much does the interest rate change the payment?", "acceptedAnswer": {"@type": "Answer", "text": "On a $405,000, 30-year loan, each half-point change in the rate moves the monthly principal and interest by roughly $130 to $140. The “if your rate were different” box shows it for your numbers."}}, {"@type": "Question", "name": "Does a shorter loan cost more each month?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A 15-year loan has a higher monthly payment than a 30-year loan for the same amount, but you pay much less interest over the life of the loan. Switch the term above to compare."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://valleyratewatch.com/"}, {"@type": "ListItem", "position": 2, "name": "Payment calculator", "item": "https://valleyratewatch.com/mortgage-payment-calculator/"}]}</script>
@@ -37,12 +37,12 @@
     <div class="page-head">
       <h1>Mortgage payment calculator for Phoenix</h1>
       <p class="lede">Estimate a monthly payment, then see what a different rate would do to it. Add taxes, insurance, and HOA dues to get closer to your real number.</p>
-    <p class="lede ans"><strong>Short answer:</strong> Enter the home price, down payment, rate and loan term to get principal and interest, then add property tax, insurance, HOA dues and mortgage insurance for a fuller number. For example, a $450,000 home with 10% down at 6.5% for 30 years is about $2,560 a month before taxes and insurance.</p>
+    <p class="lede ans"><strong>Short answer:</strong> Enter the home price, down payment, rate and loan term to get principal and interest, then add property tax, insurance, HOA dues and mortgage insurance for a fuller number. For example, a $450,000 home with 10% down at this week’s <span id="pc-r" data-prerender>7.21%</span> Freddie Mac average for 30 years is about <b id="pc-pay" data-prerender>$2,752</b> a month before taxes and insurance.</p>
     </div>
     <div style="max-width:34rem">
         <div class="calc" id="calculator">
           <h2>Monthly payment calculator</h2>
-          <div class="out" aria-live="polite"><small id="tot-label">Estimated monthly payment</small><strong id="total" data-prerender>$2,560</strong></div>
+          <div class="out" aria-live="polite"><small id="tot-label">Estimated monthly payment</small><strong id="total" data-prerender>$2,752</strong></div>
           <div class="fields">
             <div><label for="price">Home price ($)</label><input id="price" type="number" inputmode="decimal" value="450000" min="0"></div>
             <div><label for="down">Down payment (%)</label><input id="down" type="number" inputmode="decimal" value="10" min="0" max="100"></div>
@@ -55,13 +55,14 @@
             <div style="grid-column:1/-1"><label for="sched">Payment schedule</label><select id="sched"><option value="m">Monthly</option><option value="b">Every two weeks (biweekly)</option></select></div>
           </div>
           <div class="split">
-            <div><span>Principal and interest</span><b id="pi" data-prerender>$2,560</b></div>
+            <div><span>Principal and interest</span><b id="pi" data-prerender>$2,752</b></div>
             <div><span>Taxes, insurance, HOA, PMI</span><b id="extra">$0</b></div>
             <div><span>Loan amount</span><b id="loan" data-prerender>$405,000</b></div>
           </div>
           <p class="note bwn" id="bw-note" hidden></p>
-          <div class="whatif"><h3>If your rate were different</h3><div id="whatif" data-prerender><div><span>5.5%</span><b>$2,300 <span class="down">(−$260)</span></b></div><div><span>6%</span><b>$2,428 <span class="down">(−$132)</span></b></div><div><span>7%</span><b>$2,694 <span class="up">(+$135)</span></b></div><div><span>7.5%</span><b>$2,832 <span class="up">(+$272)</span></b></div></div></div>
+          <div class="whatif"><h3>If your rate were different</h3><div id="whatif" data-prerender><div><span>6.21%</span><b>$2,483 <span class="down">(−$269)</span></b></div><div><span>6.71%</span><b>$2,616 <span class="down">(−$136)</span></b></div><div><span>7.71%</span><b>$2,890 <span class="up">(+$138)</span></b></div><div><span>8.21%</span><b>$3,031 <span class="up">(+$279)</span></b></div></div></div>
           <p class="note">Starting numbers are examples only. Enter your own rate and costs. Mortgage insurance starts at 0 because it depends on your loan and credit. It is usually 0.3% to 1.5% of the loan per year when the down payment is under 20%, so ask a lender for your number. This is not a rate quote.</p>
+          <p class="note nextsteps">Next: <a class="link" href="/income-needed-to-buy-a-house-phoenix/">income needed for this price</a> · <a class="link" href="/closing-costs-arizona-buyers/">closing costs</a> · <a class="link" href="/should-i-wait-for-mortgage-rates-phoenix/">buy now or wait?</a></p>
         </div>
     </div>
     <div class="prose">
@@ -92,11 +93,11 @@
     <nav aria-label="Footer"><a href="/">Home</a><a href="/phoenix-mortgage-rates/">Rates</a><a href="/phoenix-housing-market/">Phoenix market</a><a href="/calculators/">Calculators</a><a href="/guides/">Guides</a><a href="/newsletter/">Newsletter</a><a href="/sources/">Sources</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/for-agents-and-loan-officers-phoenix/">For agents and LOs</a><a href="/fha-loan-limit-maricopa-county/">Loan limits</a></nav>
     <p>Valley Rate Watch is for general education only and is not financial, legal, or tax advice. Calculator results are estimates. Rates, programs, and rules change, so confirm details with a licensed lender or the program administrator.</p>
     <p>Rates come from Freddie Mac’s weekly survey. Other figures cite their source on the page. Valley Rate Watch does not make loans or quote rates.</p>
-    <p>Contact: hello@valleyratewatch.com</p>
+    <p>Contact: <!--email_off-->hello@valleyratewatch.com<!--email_on--></p>
     <p><button class="tg" id="theme" type="button">Switch light or dark display</button></p>
   </footer>
 </div>
 <script defer src="/assets/rates.js"></script>
-<script defer src="/assets/site.js?v=9b3168c6"></script>
+<script defer src="/assets/site.js?v=3dc13208"></script>
 </body>
 </html>
