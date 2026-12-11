@@ -398,7 +398,7 @@
     agents:["Be the person who knows Phoenix this week", "A forwardable Thursday brief: rates, market numbers, and the one headline clients will ask about.", "Get the agent brief"],
     limits:["Get told when the loan limits change", "The Thursday email covers it, plus weekly rates and Phoenix market news.", "Get Phoenix Thursday"]
   };
-  var PAGEHOOK={"/mortgage-payment-calculator/":"buyer","/how-much-house-can-i-afford-phoenix/":"buyer","/payment-on-450000-house-phoenix/":"buyer","/should-i-wait-for-mortgage-rates-phoenix/":"wait","/seller-net-proceeds-calculator-phoenix/":"seller","/rental-property-cash-flow-calculator-phoenix/":"investor","/first-time-home-buyer-checklist-phoenix/":"checklist","/for-agents-and-loan-officers-phoenix/":"agents","/pay-off-mortgage-early/":"calculator","/phoenix-mortgage-rates/":"rates","/fha-vs-conventional-vs-va-loans/":"program-guide","/arizona-property-tax-maricopa/":"local-costs","/closing-costs-arizona-buyers/":"local-costs","/phoenix-housing-market/":"market-report"};
+  var PAGEHOOK={"/mortgage-payment-calculator/":"buyer","/how-much-house-can-i-afford-phoenix/":"buyer","/payment-on-450000-house-phoenix/":"buyer","/should-i-wait-for-mortgage-rates-phoenix/":"wait","/seller-net-proceeds-calculator-phoenix/":"seller","/rental-property-cash-flow-calculator-phoenix/":"investor","/first-time-home-buyer-checklist-phoenix/":"checklist","/for-agents-and-loan-officers-phoenix/":"agents","/pay-off-mortgage-early/":"calculator","/phoenix-mortgage-rates/":"rates","/fha-vs-conventional-vs-va-loans/":"program-guide","/arizona-property-tax-maricopa/":"local-costs","/closing-costs-arizona-buyers/":"local-costs","/phoenix-housing-market/":"market-report","/fed-meeting-cpi-mortgage-rates-phoenix/":"wait","/phoenix-home-sales-decline/":"market-report"};
   var slug=location.pathname.replace(/^\/|\/$/g,"").replace(/\.html$/,"")||"home";
   function signup(type){return "https://valleyratewatch.beehiiv.com/subscribe?utm_source=website&utm_medium="+encodeURIComponent(type)+"&utm_campaign="+encodeURIComponent(slug)}
   function nlHtml(type){
@@ -420,6 +420,12 @@
   Array.prototype.forEach.call(document.querySelectorAll("a[href='https://valleyratewatch.beehiiv.com/subscribe']"),function(a){
     a.href=signup(location.pathname==="/"?"home":(location.pathname==="/newsletter/"?"newsletter-page":"site"));
   });
+
+  /* Elements that show the latest Freddie Mac figure on any page: data-rate="y30" and data-asof="y30" */
+  if(typeof RATES!=="undefined"){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rate]"),function(e){var r=RATES[e.getAttribute("data-rate")];if(r&&r.series.length)e.textContent=r.series[r.series.length-1][1].toFixed(2)+"%"});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-asof]"),function(e){var r=RATES[e.getAttribute("data-asof")];if(r)e.textContent=r.asof});
+  }
 
   /* Loan limit pages and the $450,000 payment page (rates from /assets/rates.js) */
   if($("lim-pi")&&typeof RATES!=="undefined"){

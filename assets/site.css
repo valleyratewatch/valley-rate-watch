@@ -294,3 +294,19 @@ nav details.dd summary{display:inline-block}
 .lede.ans{max-width:62ch;font-size:1.05rem;color:var(--ink,inherit);margin-top:.9rem}
 
 .nextsteps{margin-top:.6rem}.mkcap.bp{margin:.9rem 0 0}.archive{margin:1rem 0}.archive summary{cursor:pointer;font-weight:600}.archive .tablewrap{max-height:28rem;overflow:auto;margin-top:.6rem}
+
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:.8rem 1rem;margin:0 0 1.2rem}
+.toc b{font:700 .95rem var(--head)}
+.toc ul{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .5rem}
+.toc a{display:inline-block;padding:.25rem .65rem;border:1px solid var(--line);border-radius:2rem;font-size:.88rem;font-weight:600;color:var(--accent);text-decoration:none}
+.toc a:hover{border-color:var(--accent)}
+.chartfig{margin:1rem 0}
+.chartfig .chart{margin:0}
+.chartfig figcaption{margin-top:.5rem}
+.prose h2[id]{scroll-margin-top:1rem}
+.legend span{display:inline-flex;align-items:center}
+.legend i{height:.7rem;width:.9rem;border-radius:2px}
+.numtbl.wrap th,.numtbl.wrap td{white-space:normal;vertical-align:top}
+.numtbl caption{text-align:left;font-weight:600;color:var(--muted);font-size:.88rem;padding:0 0 .4rem}
+.chartfig .legend{margin:.5rem 0 0}
+.numtbl.left th,.numtbl.left td{text-align:left}
