@@ -384,19 +384,19 @@
 
   /* Signup boxes: text depends on the page type; links carry a tracking tag */
   var HOOKS={
-    general:["Get the Phoenix rate brief, free","One short email every Thursday for Phoenix-area buyers and homeowners: this week’s rates, a real payment example, and one thing explained. 3 minutes.","Send me the weekly brief"],
-    calculator:["Re-run this payment every Thursday","One email: this week’s Phoenix rate, what it does to a $450,000 payment, and one thing explained. 3 minutes. Free.","Send me Thursday’s rate brief"],
-    rates:["Rates move on Thursdays. So does this email.","The new rate, the change, and what it does to a payment, in one short email.","Get the weekly brief"],
-    "program-guide":["Know which program fits before you talk to a lender","A weekly email that explains one loan program or term in plain English, plus this week’s rates. No sales pitch.","Get the weekly brief"],
-    "local-costs":["Don’t get surprised at closing","Each Thursday: this week’s rates, a payment example with taxes and insurance, and one Arizona cost explained.","Send me the weekly brief"],
-    "market-report":["Get next month’s numbers in your inbox","The Phoenix market figures, charted and explained, plus this week’s rates every Thursday.","Get the weekly brief"],
-    buyer:["Walk into the lender’s office prepared","The first-time buyer checklist, plus a Thursday email with this week’s rates and a real Phoenix payment example. Free.","Send me the checklist"],
-    checklist:["Get the one-page PDF checklist","We’ll email you the printable version, then a short Thursday brief with this week’s rates and one thing explained.","Email me the PDF"],
-    wait:["Waiting or buying? Follow the numbers, not the headlines","Each Thursday: the rate, what it does to a payment, and how Phoenix prices and inventory moved. Facts, no predictions.","Get the weekly brief"],
-    seller:["Know what buyers can afford at your price","Each Thursday: this week’s rates, what they do to a buyer’s payment, and how long Phoenix homes are taking to sell.","Get the weekly brief"],
-    investor:["Does the next Phoenix rental pencil out?","Each Thursday: this week’s rates, what they do to a rental’s cash flow, and Phoenix inventory and price trends.","Get the weekly brief"],
-    agents:["Send your clients the numbers, not the noise","A short Thursday email you can forward: rates, a payment example and one thing explained in plain English. No sales pitch.","Send me the weekly brief"],
-    limits:["We’ll tell you when the limits change","Loan limits reset every January. The Thursday email covers the change, plus this week’s rates and what they do to a payment.","Get the weekly brief"]
+    general:["Know what happened in Phoenix housing this week", "Every Thursday: mortgage rates for 4 loan types, the Phoenix numbers that moved, and the biggest local headline. 3 minutes.", "Get Phoenix Thursday"],
+    calculator:["Rates changed. Re-run your numbers", "Every Thursday we send the new rates for 30-yr, 15-yr, FHA and VA, so you know when to plug in a new number.", "Get Phoenix Thursday"],
+    rates:["Rates move on Thursdays. So does this email", "The new rate for 4 loan types, how much each moved, and how it compares to a year ago.", "Get the Thursday update"],
+    "program-guide":["See every loan type’s rate in one place", "FHA, VA, 15-yr and 30-yr rates side by side each week, plus the Phoenix headline.", "Get Phoenix Thursday"],
+    "local-costs":["Stay ahead of Arizona housing costs", "Weekly rates, plus the insurance, tax and HOA headlines that affect Phoenix owners.", "Get Phoenix Thursday"],
+    "market-report":["The Phoenix market in one email, every week", "Prices, supply, and the headline everyone’s talking about, before the monthly reports arrive.", "Get Phoenix Thursday"],
+    buyer:["Walk into the lender’s office prepared", "The checklist, then a weekly look at rates and what’s moving in Phoenix.", "Send me the checklist"],
+    checklist:["Get the one-page PDF", "We’ll email it now, then Phoenix Thursday: rates, market numbers and the week’s top headline.", "Email me the PDF"],
+    wait:["Waiting or buying? Follow the numbers, not the noise", "Each Thursday: rates, Phoenix prices, supply and headlines. Facts only, no predictions.", "Get Phoenix Thursday"],
+    seller:["Know the market your buyers are walking into", "Weekly rates, Phoenix supply and days on market, and the headlines buyers are reading.", "Get Phoenix Thursday"],
+    investor:["Track the Phoenix numbers behind your next deal", "Weekly rates, inventory and price trends, and the headline that matters for landlords.", "Get Phoenix Thursday"],
+    agents:["Be the person who knows Phoenix this week", "A forwardable Thursday brief: rates, market numbers, and the one headline clients will ask about.", "Get the agent brief"],
+    limits:["Get told when the loan limits change", "The Thursday email covers it, plus weekly rates and Phoenix market news.", "Get Phoenix Thursday"]
   };
   var PAGEHOOK={"/mortgage-payment-calculator/":"buyer","/how-much-house-can-i-afford-phoenix/":"buyer","/payment-on-450000-house-phoenix/":"buyer","/should-i-wait-for-mortgage-rates-phoenix/":"wait","/seller-net-proceeds-calculator-phoenix/":"seller","/rental-property-cash-flow-calculator-phoenix/":"investor","/first-time-home-buyer-checklist-phoenix/":"checklist","/for-agents-and-loan-officers-phoenix/":"agents","/pay-off-mortgage-early/":"calculator","/phoenix-mortgage-rates/":"rates","/fha-vs-conventional-vs-va-loans/":"program-guide","/arizona-property-tax-maricopa/":"local-costs","/closing-costs-arizona-buyers/":"local-costs","/phoenix-housing-market/":"market-report"};
   var slug=location.pathname.replace(/^\/|\/$/g,"").replace(/\.html$/,"")||"home";
