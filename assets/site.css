@@ -310,3 +310,48 @@ nav details.dd summary{display:inline-block}
 .numtbl caption{text-align:left;font-weight:600;color:var(--muted);font-size:.88rem;padding:0 0 .4rem}
 .chartfig .legend{margin:.5rem 0 0}
 .numtbl.left th,.numtbl.left td{text-align:left}
+
+/* Buyer's-market page */
+.bm-hero{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:1.2rem;padding:1.4rem 1.25rem 1.1rem;margin:1.2rem 0 1.4rem;display:grid;gap:1rem 2rem;align-items:center}
+.bm-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 130% at 0% 0%,var(--accent),transparent 65%);opacity:.13;pointer-events:none}
+.bm-hero>*{position:relative}
+@media(min-width:48rem){.bm-hero{grid-template-columns:1fr 1.15fr;padding:1.8rem 1.8rem 1.4rem}}
+.bm-eyebrow{display:inline-block;font:700 .78rem var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.bm-verdict{font:800 clamp(2.5rem,9vw,3.8rem)/1 var(--head);margin:.3rem 0 .5rem;color:var(--ink)}
+.bm-verdict span{color:var(--accent)}
+.bm-sub{color:var(--muted);margin:0 0 .9rem;max-width:40ch}
+.bm-tally{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.bm-tally li{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--bg);border-radius:2rem;padding:.3rem .7rem;font-size:.88rem;font-weight:600;color:var(--ink)}
+.bm-tally i{width:.7rem;height:.7rem;border-radius:50%;display:inline-block}
+.bm-meterwrap figcaption{margin-top:.2rem}
+.bm-wide{margin:0 0 1.2rem}
+.bm-wide h2{font-size:1.5rem;margin:1.6rem 0 .4rem}
+.bm-wide>p{color:var(--muted);max-width:62ch}
+.bm-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));margin:1rem 0}
+.bm-card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--muted);border-radius:.9rem;padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem}
+.bm-card.buy{border-top-color:var(--accent)}
+.bm-card.bal{border-top-color:var(--sun)}
+.bm-card h3{font:700 .86rem var(--body);color:var(--muted);margin:0;letter-spacing:.01em}
+.bm-val{font:800 2rem/1.1 var(--head);color:var(--ink)}
+.bm-val small{font:600 .9rem var(--body);color:var(--muted);margin-left:.3rem}
+.bm-card p{margin:0;font-size:.92rem;color:var(--muted)}
+.bm-card .src{font-size:.78rem;margin:.2rem 0 0;color:var(--muted);opacity:.95}
+.chip{align-self:flex-start;display:inline-block;font:700 .76rem var(--body);padding:.2rem .6rem;border-radius:2rem;margin-top:.15rem}
+.chip.buy{background:var(--accent);color:var(--accent-ink)}
+.chip.bal{background:var(--sun);color:var(--sun-ink)}
+.chip.flat{border:1.5px solid var(--ink);color:var(--ink)}
+.chart.bm text{font:600 14px var(--body);fill:var(--muted)}
+.chart.bm text.n{fill:var(--ink);font-size:15px;font-weight:700}
+.chart.bm text.v{fill:var(--ink);font-size:18px;font-weight:800}
+.chart.bm text.cap{font-size:12px;letter-spacing:.07em;font-weight:700}
+.chart.bm svg{max-width:36rem;margin:0 auto}
+.bm-cols{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));margin:1rem 0}
+.bm-col{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1rem}
+.bm-col h3{font:800 1.1rem var(--head);margin:0 0 .4rem;color:var(--ink)}
+.bm-col ul{margin:0;padding-left:1.1rem}
+.bm-col li{color:var(--muted);font-size:.93rem;margin:.35rem 0}
+.bm-quote{border-left:4px solid var(--accent);background:var(--panel);padding:.7rem 1rem;border-radius:0 .7rem .7rem 0;margin:1rem 0;color:var(--ink)}
+.bm-val.sm{font-size:1.3rem;line-height:1.25;padding:.15rem 0}
+.chart.bm text.v{paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.bm-grid{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+@media(max-width:30rem){.chart.bm text{font-size:16px}.chart.bm text.n{font-size:17px}.chart.bm text.v{font-size:20px}.chart.bm text.cap{font-size:13px}}
