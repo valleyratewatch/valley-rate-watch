@@ -1,7 +1,7 @@
 /* Phoenix housing market data. The monthly update edits only this MARKET object.
    Every figure comes from the source named beside it; never enter a number you cannot source. */
 var MARKET={
- "updated": "Nov. 30, 2026",
+ "updated": "Dec. 28, 2026",
  "period": "October 2026",
  "realtor": {
   "label": "Realtor.com listing data via FRED (Phoenix-Mesa-Scottsdale metro)",
@@ -236,159 +236,159 @@ var MARKET={
   }
  ],
  "zillow": {
-  "label": "Zillow typical home values via Stacker (published Sept. 21, 2026)",
+  "label": "Zillow typical home values via Stacker (published Dec. 24, 2026)",
   "url": "https://stacker.com/stories/arizona/phoenix/cities-fastest-growing-home-prices-phoenix-metro-area-0",
-  "period": "Aug. 2026",
+  "period": "as published Dec. 24, 2026",
   "rows": [
    [
     "Paradise Valley",
-    3522707,
-    11.7
-   ],
-   [
-    "Aguila",
-    484167,
-    8.0
-   ],
-   [
-    "Fort McDowell",
-    1031063,
-    6.1
+    3580530,
+    11
    ],
    [
     "Arlington",
-    444900,
-    6.1
+    443412,
+    6.5
    ],
    [
-    "Gila Bend",
-    217368,
-    3.4
+    "Fort McDowell",
+    1025939,
+    5.5
+   ],
+   [
+    "Dudleyville",
+    148138,
+    5
+   ],
+   [
+    "Valley Farms",
+    283352,
+    4.5
+   ],
+   [
+    "Aguila",
+    481843,
+    4.2
    ],
    [
     "Scottsdale",
-    851107,
-    2.9
+    854451,
+    3.3
+   ],
+   [
+    "Stanfield",
+    289410,
+    3.3
    ],
    [
     "Carefree",
-    1272336,
+    1269840,
     2.3
    ],
    [
     "Cave Creek",
-    1044391,
-    2.1
-   ],
-   [
-    "Rio Verde",
-    829587,
-    1.8
+    1039051,
+    2.2
    ],
    [
     "New River",
-    757416,
-    1.5
-   ],
-   [
-    "Oracle",
-    517888,
+    748116,
     1.4
    ],
    [
+    "Rio Verde",
+    821610,
+    0.9
+   ],
+   [
     "Fountain Hills",
-    660663,
-    1.2
+    656344,
+    0.8
    ],
    [
-    "Tonopah",
-    411452,
-    1.2
-   ],
-   [
-    "Litchfield Park",
-    514723,
-    0.2
+    "Wittmann",
+    500369,
+    0.6
    ],
    [
     "Queen Creek",
-    627355,
-    0.1
+    622064,
+    0
    ],
    [
-    "Gilbert",
-    566873,
+    "Oracle",
+    511690,
+    -0.1
+   ],
+   [
+    "Gila Bend",
+    208383,
     -0.3
    ],
    [
-    "Tempe",
-    461342,
-    -0.6
+    "Gilbert",
+    558343,
+    -0.4
    ],
    [
-    "Coolidge",
-    268534,
+    "Tonopah",
+    403595,
     -0.7
-   ],
-   [
-    "San Manuel",
-    153213,
-    -0.7
-   ],
-   [
-    "Goodyear",
-    462929,
-    -0.8
-   ],
-   [
-    "Wickenburg",
-    505449,
-    -0.8
-   ],
-   [
-    "Peoria",
-    480596,
-    -0.8
-   ],
-   [
-    "Waddell",
-    510000,
-    -0.8
    ],
    [
     "Mesa",
-    429657,
+    422661,
     -0.9
    ],
    [
-    "Anthem",
-    558811,
-    -1.0
+    "Tempe",
+    452837,
+    -0.9
+   ],
+   [
+    "Litchfield Park",
+    508549,
+    -0.9
+   ],
+   [
+    "Peoria",
+    472153,
+    -1.1
+   ],
+   [
+    "Phoenix",
+    397796,
+    -1.3
    ],
    [
     "Avondale",
-    394129,
-    -1.3
-   ],
-   [
-    "Casa Grande",
-    316044,
-    -1.3
-   ],
-   [
-    "Glendale",
-    401811,
+    387289,
     -1.4
    ],
    [
-    "Eloy",
-    270351,
-    -1.5
+    "Casa Grande",
+    311642,
+    -1.6
    ],
    [
-    "Superior",
-    185811,
+    "El Mirage",
+    331970,
+    -1.6
+   ],
+   [
+    "Mammoth",
+    129987,
+    -2
+   ],
+   [
+    "Coolidge",
+    258295,
     -2.1
+   ],
+   [
+    "San Manuel",
+    140670,
+    -3.6
    ]
   ]
  }
